@@ -1,6 +1,6 @@
 # Build Process
 
-[Docker Compose](https://docs.docker.com/compose/) and a [Multi-stage Dockerfile](URL_to_wiki) are
+[Docker Compose](https://docs.docker.com/compose/) and a [Multi-stage Dockerfile](https://docs.docker.com/engine/userguide/eng-image/multistage-build/) are
 used to build the project.
 
 ## Description

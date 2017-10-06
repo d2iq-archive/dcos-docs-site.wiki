@@ -37,11 +37,11 @@ Regular HTML pages can be developed by creating a folder that includes a
 ## Markdown
 
 Github flavor markdown is used.
-(Markdown-it)[https://github.com/markdown-it/markdown-it] is the parser used
+[Markdown-it](https://github.com/markdown-it/markdown-it) is the parser used
 inside of a metalsmith plugin to parse the project's markdown files.
 
 More information on writing markdown is included in the project's
-(kitchen sink page)[https://github.com/mesosphere/mesosphere-dcos-documentation/blob/master/pages/test/index.md].
+[kitchen sink page](https://github.com/mesosphere/mesosphere-dcos-documentation/blob/master/pages/test/index.md).
 
 ## Front Matter
 
@@ -65,7 +65,7 @@ All shortcodes are written inside of `./shortcodes/index.js`.
 
 They are expressed as functions which take two arguments.
 
-- buf (string)
+- buf (String)
 
 Content between the shortcode tags.
 
@@ -105,7 +105,7 @@ After API config files are parsed and produce raw html, the main site build
 process includes the relative html files where shortcode is written.
 
 Examples on writing api shortcode is included in the project's
-(kitchen sink page)[https://github.com/mesosphere/mesosphere-dcos-documentation/blob/master/pages/test/index.md].
+[kitchen sink page](https://github.com/mesosphere/mesosphere-dcos-documentation/blob/master/pages/test/index.md).
 
 ### Building
 
@@ -114,7 +114,7 @@ Run `make build-api`
 ## PDF
 
 PDF files are rendered by building the site with Metalsmith using the `pdf`
-environment. (Wkhtmltopdf)[http://example.com] is then used on all html inside
+environment. [Wkhtmltopdf](https://wkhtmltopdf.org/) is then used on all html inside
 of the `build` folder and builds a pdf for each page in the `build-pdf` folder.
 
 ### Building
