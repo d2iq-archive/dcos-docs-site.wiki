@@ -1,1 +1,16 @@
-Tests
+# Tests
+
+## Build Validation
+
+Run `make production-build-test`
+
+This will validate a Docker image has successfully been built.
+
+## Link Validation
+
+Ensure a container is running with the latest image.
+
+Run `make production-link-test`
+
+This will run (Html Proofer)[http://example.com] on the container and will
+output any broken links in the built html.
