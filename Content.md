@@ -65,11 +65,11 @@ All shortcodes are written inside of `./shortcodes/index.js`.
 
 They are expressed as functions which take two arguments.
 
-- buf (String)
+- `buf` (String)
 
 Content between the shortcode tags.
 
-- opts (Object)
+- `opts` (Object)
 
 Attributes declared on shortcode tags.
 
