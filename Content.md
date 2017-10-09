@@ -59,6 +59,8 @@ More information on writing markdown is included in the project's
 
 - `enterprise` (Boolean) Enterprise only content
 
+- `relatedPages` (String Array) Uses path to related pages and displays on right side bar
+
 ## Shortcode
 
 All shortcodes are written inside of `./shortcodes/index.js`.
