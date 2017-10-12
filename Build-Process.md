@@ -5,18 +5,38 @@ used to build the project.
 
 ## Description
 
-1. `docker-compose build` is called and runs on `docs` service in the production config.
+### Building
 
-2. Stage 1 in `Dockerfile` builds the Metalsmith PDF version of the site.
+1. `docker-compose build` is called and runs on `pdf` service in the production config.
 
-3. Stage 2 in `Dockerfile` renders PDFs from html generated in previous stage.
+2. Stage 1 `Dockerfile.pdf` builds the Metalsmith PDF version of the site
 
-4. Stage 3 in `Dockerfile` builds the Metalsmith production site.
+3. Stage 2 `Dockerfile.pdf` builds PDFs using Wkhtmltopdf on built html files
 
-5. Stage 4 in `Dockerfile` copies built files from previous stages into the final NGINX based image.
+4. Stage 3 `Dockerfile.pdf` builds complete section PDFS by concatenating a folder tree populated with single PDFs
+
+5. `docker-compose build` is called and runs on `docs` service in the production config.
+
+6. Stage 1 `Dockerfile.docs` builds the Metalsmith production site.
+
+7. Stage 2 `Dockerfile.docs` copies built files from previous stages into the final NGINX based image.
+
+### Running
+
+We end up with two images containing static html and pdfs.
+
+Two volumes are used in the `docker-compose` file `build` and `build-pdf`. 
+
+The `mesosphere/dcos-docs-pdf` image is run using `docker-compose up`, copies the pdf files to volume `build-pdf` and then shuts down.
+
+Then the final image `mesosphere/dcos-docs` runs, copies files to volume `build`, and maps both volumes `build` and `build-pdf` to the folder NGINX serves.
 
 ## Building
 
 1. Run `make docker-production-build`
 
-2. Run `make docker-production-up`
+2. Run `make docker-production-build-pdf`
+
+3. Run `make docker-production-up`
+
+4. Run `make docker-production-up-pdf`
