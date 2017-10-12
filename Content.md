@@ -61,6 +61,10 @@ More information on writing markdown is included in the project's
 
 - `relatedPages` (String Array) Uses path to related pages and displays on right side bar
 
+- `pdfToc` (Boolean) Creates a print friendly table of contents of all children pages. This is only shown in the pdf build.
+
+- `pdfConcat` (Boolean) Attaches all children page pdfs to the current page pdf.
+
 ## Shortcode
 
 All shortcodes are written inside of `./shortcodes/index.js`.
