@@ -13,7 +13,7 @@ used to build the project.
 
 3. Stage 2 `Dockerfile.pdf` builds PDFs using Wkhtmltopdf on built html files
 
-4. Stage 3 `Dockerfile.pdf` builds complete section PDFS by concatenating a folder tree populated with single PDFs
+4. Stage 3 `Dockerfile.pdf` builds complete section PDFs by concatenating a folder tree populated with single PDFs
 
 5. `docker-compose build` is called and runs on `docs` service in the production config.
 
