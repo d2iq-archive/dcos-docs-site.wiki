@@ -59,6 +59,8 @@ More information on writing markdown is included in the project's
 
 - `enterprise` (Boolean) Enterprise only content
 
+- `oss` (Boolean) Open source only content
+
 - `relatedPages` (String Array) Uses path to related pages and displays on right side bar
 
 - `pdfToc` (Boolean) Creates a print friendly table of contents of all children pages. This is only shown in the pdf build.
