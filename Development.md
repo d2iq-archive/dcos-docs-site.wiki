@@ -1,8 +1,15 @@
 # Development
 
+## Install
+
+```
+npm install -g bootprint
+npm install -g bootprint-openapi
+npm install -g ngindox
+npm install
+```
+
 ## Build & Hot Reload
 
-(Optional) Run `make build-api`, this builds api html that is included into the
-final build files.
-
+Run `make build-api`
 Run `npm run dev`
