@@ -1,14 +1,18 @@
 # Build Validation
 
-Run `make docker-production-build-test`
+`make docker-build-site-test`
 
-This will validate a Docker image has successfully been built.
+Validates a site Docker image has successfully built.
+
+`make docker-build-pdf-test`
+
+Validates a pdf Docker image has successfully built.
 
 # Link Validation
 
-Ensure a container is running with the latest image.
+Ensure both `mesosphere/dcos-docs-site` and `mesosphere/dcos-docs-pdf` Docker images were built.
 
-Run `make docker-production-up-link-test`
+Run `make docker-test-up`
 
 This will run [Html Proofer](https://github.com/gjtorikian/html-proofer) on the container and will
 output any broken links in the built html.
