@@ -1,10 +1,8 @@
-# Redirects
-
 To create a new redirect, add a line to `docker/nginx/redirects.map` using
 Nginx's map redirect format. This file is automatically included into the
 production Nginx config.
 
-## Legacy Wordpress Enterprise Assets
+# Legacy Wordpress Enterprise Assets
 
 Redirects for the legacy wordpress site assets are created by running
 `make build-redirects`.
