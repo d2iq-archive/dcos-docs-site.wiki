@@ -1,13 +1,11 @@
-# Content
-
-## Structure
+# Structure
 
 In each page folder, there should only be 1 main file named `index.md`.
 This mimics the URL path and keeps everything relative and simple. Other folders
 that store images or extra files used by pages can be stored in their own folder
 or next to a page file.
 
-### Example
+## Example
 
 ```
 pages/
@@ -29,12 +27,12 @@ pages/
   ...
 ```
 
-## HTML
+# HTML
 
 Regular HTML pages can be developed by creating a folder that includes a
 `index.md` file containing html.
 
-## Markdown
+# Markdown
 
 Github flavor markdown is used.
 [Markdown-it](https://github.com/markdown-it/markdown-it) is the parser used
@@ -43,7 +41,7 @@ inside of a metalsmith plugin to parse the project's markdown files.
 More information on writing markdown is included in the project's
 [kitchen sink page](https://github.com/mesosphere/mesosphere-dcos-documentation/blob/master/pages/test/index.md).
 
-## Front Matter
+# Front Matter
 
 - `layout` (String) Layout used for page.
 
@@ -67,7 +65,7 @@ More information on writing markdown is included in the project's
 
 - `pdfConcat` (Boolean) Attaches all children page pdfs to the current page pdf.
 
-## Shortcode
+# Shortcode
 
 All shortcodes are written inside of `./shortcodes/index.js`.
 
@@ -81,7 +79,7 @@ Content between the shortcode tags.
 
 Attributes declared on shortcode tags.
 
-### Example Creating
+## Example Creating
 
 ```javascript
 const shortcodes = {
@@ -94,16 +92,16 @@ const shortcodes = {
 }
 ```
 
-### Example Usage
+## Example Usage
 
 ```markdown
-### Some Title
+# Some Title
 
 [message type="note"]Some Note[/message]
 
 ```
 
-## API
+# API
 
 API html is built before the main site build. SwaggerUI and Ngindox config files
 are parsed and used to build raw html inside of their own build folders
@@ -115,21 +113,21 @@ process includes the relative html files where shortcode is written.
 Examples on writing api shortcode is included in the project's
 [kitchen sink page](https://github.com/mesosphere/mesosphere-dcos-documentation/blob/master/pages/test/index.md).
 
-### Building
+## Building
 
 Run `make build-api`
 
-## PDF
+# PDF
 
 PDF files are rendered by building the site with Metalsmith using the `pdf`
 environment. [Wkhtmltopdf](https://wkhtmltopdf.org/) is then used on all html inside
 of the `build` folder and builds a pdf for each page in the `build-pdf` folder.
 
-### Building
+## Building
 
 Run `build-pdf-dev`
 
-## RSS
+# RSS
 
 A page containing the front matter `rss: true` will build a RSS feed at during
 the main build process with a Metalsmith plugin. The feed will contain all
