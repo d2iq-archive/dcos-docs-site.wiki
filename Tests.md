@@ -1,10 +1,10 @@
 # Build Validation
 
-`make docker-build-site-test`
+Run `make docker-build-site-test`
 
 Validates a site Docker image has successfully built.
 
-`make docker-build-pdf-test`
+Run `make docker-build-pdf-test`
 
 Validates a pdf Docker image has successfully built.
 
