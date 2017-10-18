@@ -49,17 +49,17 @@ More information on writing markdown is included in the project's
 
 - `navigationTitle` (String) Displayed on navigation menus.
 
-- `menuWeight` (Integer) Controls position on menu
+- `menuWeight` (Integer) Controls position on menu. Setting this to -1 will hide from all menus.
 
-- `excerpt` (String) Brief description of page
+- `excerpt` (String) Brief description of page.
 
 - `featureMaturity` (String)
 
-- `enterprise` (Boolean) Enterprise only content
+- `enterprise` (Boolean) Enterprise only content.
 
-- `oss` (Boolean) Open source only content
+- `oss` (Boolean) Open source only content.
 
-- `relatedPages` (String Array) Uses path to related pages and displays on right side bar
+- `relatedPages` (String Array) Uses path to related pages and displays on right side bar.
 
 - `pdfToc` (Boolean) Creates a print friendly table of contents of all children pages. This is only shown in the pdf build.
 
