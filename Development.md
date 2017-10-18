@@ -1,12 +1,10 @@
-# Development
-
-## Install
+# Install
 
 ```
 npm install
 ```
 
-## Build & Hot Reload
+# Build & Hot Reload
 
 Run `make build-api`
 
