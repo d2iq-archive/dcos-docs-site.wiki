@@ -1,6 +1,6 @@
 # Install
 
-Node `v8.1.2` **required**
+Node v8.1.2 **required**
 
 Install packages
 
