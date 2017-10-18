@@ -13,3 +13,7 @@ npm install
 Run `make build-api`
 
 Run `npm run dev`
+
+Go to `localhost:3000`
+
+Develop and page will auto reload on changes
