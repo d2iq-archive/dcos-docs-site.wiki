@@ -1,12 +1,10 @@
-# Tests
-
-## Build Validation
+# Build Validation
 
 Run `make docker-production-build-test`
 
 This will validate a Docker image has successfully been built.
 
-## Link Validation
+# Link Validation
 
 Ensure a container is running with the latest image.
 
