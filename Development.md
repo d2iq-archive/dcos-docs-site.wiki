@@ -1,5 +1,9 @@
 # Install
 
+**node `v8.1.2` required**
+
+Install packages
+
 ```
 npm install
 ```
