@@ -29,13 +29,13 @@ Two volumes are used in the `docker-compose` file `build` and `build-pdf`.
 
 The `mesosphere/dcos-docs-pdf` image is run using `docker-compose up`, copies the pdf files to volume `build-pdf` and then shuts down.
 
-Then the final image `mesosphere/dcos-docs` runs, copies files to volume `build`, and maps both volumes `build` and `build-pdf` to the folder NGINX serves.
+Then the final image `mesosphere/dcos-docs-site` runs, copies files to volume `build`, and maps both volumes `build` and `build-pdf` to the folder NGINX serves.
 
 ## Building
 
-1. Run `make docker-production-build`
+1. Run `make docker-build-site`
 
-2. Run `make docker-production-build-pdf`
+2. Run `make docker-build-pdf`
 
 3. Run `make docker-production-up`
 
