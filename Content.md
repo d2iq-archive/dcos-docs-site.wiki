@@ -65,6 +65,8 @@ More information on writing markdown is included in the project's
 
 - `pdfConcat` (Boolean) Attaches all children page pdfs to the current page pdf.
 
+- `rss` (Boolean) Generates RSS feed for a page and its child pages on build.
+
 # Shortcode
 
 All shortcodes are written inside of `./shortcodes/index.js`.
