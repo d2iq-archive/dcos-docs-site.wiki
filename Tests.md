@@ -10,9 +10,11 @@ Validates a pdf Docker image has successfully built.
 
 # Link Validation
 
-Ensure both `mesosphere/dcos-docs-site` and `mesosphere/dcos-docs-pdf` Docker images were built.
-
-Run `make docker-test-up`
-
 This will run [Html Proofer](https://github.com/gjtorikian/html-proofer) on the container and will
-output any broken links in the built html.
+output any broken links from the built html.
+
+1. Run `make docker-build-site` (Can skip if already built)
+
+2. Run `make docker-production-up`
+
+3. Run `make docker-test-up`
