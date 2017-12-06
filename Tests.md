@@ -5,6 +5,6 @@ output any broken links from the built html.
 
 1. Run `make docker-site-build` (Can skip if already built)
 
-2. Run `make docker-site-ran`
+2. Run `make docker-site-run`
 
 3. Run `make docker-site-check-links`
