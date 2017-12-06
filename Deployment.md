@@ -21,10 +21,11 @@ The above script will rebase `develop` with the changes in `staging` and force p
 Use the following to fix your local branch after a promotion:
 
 ```
-# Log local unpushed commits
-git log
-# Reset the develop branch to the one on github
+# Fetch the latest updated from github
 git fetch origin
+# Log local unpushed commits
+git log HEAD ^develop
+# Reset the develop branch to the latest commit on github
 git reset origin/develop --hard
 # Loop through your unpushed commits and cherry-pick them oldest to newest
 git cherry-pick <commit-sha>
@@ -53,6 +54,8 @@ If changes ARE accidentally made to `master`, then those changes will need to be
 **WARNING**: This is very destructive and might not do exactly what you want! Please make sure you know what these commands all do individually before using them!
 
 ```
+# Fetch the latest updated from github
+git fetch origin
 # Find the number of commits on top of master that aren't in staging
 git log master ^staging
 # Undo those commits (replace 5 with the number of commits to remove)
