@@ -33,7 +33,19 @@ Then the final image `mesosphere/dcos-docs-site` runs, copies files to volume `b
 
 ## Building
 
-1. Run `make docker-site-build` - Requires environment variables `ALGOLIA_PROJECT_ID`, `ALGOLIA_PUBLIC_KEY`, `ALGOLIA_PRIVATE_KEY`, `ALGOLIA_INDEX`
+1. Run `make docker-site-build`
+
+    Note: Updating Algolia Docsearch requires these environment variables
+
+    - `ALGOLIA_UPDATE=true`
+
+    - `ALGOLIA_PROJECT_ID`
+
+    - `ALGOLIA_PUBLIC_KEY`
+
+    - `ALGOLIA_PRIVATE_KEY`
+
+    - `ALGOLIA_INDEX`
 
 2. Run `make docker-pdf-build`
 
