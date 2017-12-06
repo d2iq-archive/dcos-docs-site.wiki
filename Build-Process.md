@@ -33,10 +33,10 @@ Then the final image `mesosphere/dcos-docs-site` runs, copies files to volume `b
 
 ## Building
 
-1. Run `make docker-build-site`
+1. Run `make docker-site-build` - Requires environment variables `ALGOLIA_PROJECT_ID`, `ALGOLIA_PUBLIC_KEY`, `ALGOLIA_PRIVATE_KEY`, `ALGOLIA_INDEX`
 
-2. Run `make docker-build-pdf` - Requires environment variables `ALGOLIA_PROJECT_ID`, `ALGOLIA_PUBLIC_KEY`, `ALGOLIA_PRIVATE_KEY`, `ALGOLIA_INDEX`
+2. Run `make docker-pdf-build`
 
-3. Run `make docker-production-up`
+3. Run `make docker-site-run`
 
-4. Run `make docker-production-up-pdf`
+4. Run `make docker-pdf-run`
