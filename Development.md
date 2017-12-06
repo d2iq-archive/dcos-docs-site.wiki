@@ -16,4 +16,4 @@ Run `npm run dev`
 
 Go to `localhost:3000`
 
-Develop and page will auto reload on changes
+Changes made to files in `./pages` will trigger a rebuild
