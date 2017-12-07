@@ -53,7 +53,7 @@ More information on writing markdown is included in the project's
 
 - `excerpt` (String) Brief description of page.
 
-- `featureMaturity` (String)
+- `beta` (Boolean) Beta content.
 
 - `enterprise` (Boolean) Enterprise only content.
 
