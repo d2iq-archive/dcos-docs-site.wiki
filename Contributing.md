@@ -13,12 +13,12 @@ This page provides instructions on how to contribute to the Mesosphere DC/OS doc
 ### Overview
 
 1. Create a [fork](https://help.github.com/articles/fork-a-repo/).
-1. Clone your forked repo locally (e.g. `git clone git@github.com:<your-username>/dcos-docs.git`).
+1. Clone your forked repo locally (e.g. `git clone git@github.com:<your-username>/dcos-docs-site.git`).
 1. Create a branch (.e.g. `git checkout -b <your-name>/<your-branch-name>`
 1. Make your changes.
 1. Commit your changes (e.g. `git commit -am "These are my changes"`).
 1. Push your changes upstream (e.g. `git push origin <your-name>/<your-branch-name>`).
-1. Submit a [pull request](https://help.github.com/articles/using-pull-requests/) to `dcos-docs`.
+1. Submit a [pull request](https://help.github.com/articles/using-pull-requests/) to `dcos-docs-site`.
 
 ### Detailed
 
@@ -92,7 +92,7 @@ This page provides instructions on how to contribute to the Mesosphere DC/OS doc
        git push origin dcos-nnn
        ```
 
-1.  Submit a [pull request](https://help.github.com/articles/using-pull-requests/) against the [dcos-docs](https://github.com/dcos/dcos-docs) repo.
+1.  Submit a [pull request](https://help.github.com/articles/using-pull-requests/) against the [dcos-docs-site](https://github.com/mesosphere/dcos-docs-site) repo.
 
     - Don't forget to add a link to this PR in your [JIRA issue](https://jira.mesosphere.com/).
     - Community managers will test drive and validate contributions that include hands-on instructions, and they'll probably ask for improvements or modifications by commenting on your PR. If you agree with their changes make them in your local repo and repeat steps 5-7 above, or feel free to continue the discussion.
@@ -101,8 +101,8 @@ This page provides instructions on how to contribute to the Mesosphere DC/OS doc
 
 - Use [GitHub-flavored markdown](https://help.github.com/enterprise/11.10.340/user/articles/github-flavored-markdown/).
 - Use relative links.
-  - Begin all links at the root `docs` level and include the version number subdirectory. (e.g., `/1.11/administration/sshcluster/`).
-- Do not include file extensions in your link or image paths. For example, the directory `/docs/1.8/administration/` contains a file named `user-management.md`. To link to this content on the live site, you would use the following path: `/docs/1.8/administration/user-management/`.
+  - Begin all links at the root level and include the version number subdirectory. (e.g., `/1.11/administration/sshcluster/`).
+- Do not include file extensions in your link or image paths. For example, to link to the page `/docs/1.8/administration/user-management` use the following path: `/1.8/administration/user-management/`.
 - Each directory must contain an `index.md` file. This acts as the base-level topic for each folder in the site (required).
 - The table of contents of each page is automatically generated based on the top-level headers.
   - Directory tables of contents are automatically generated based on `post_title` (or `nav_title`) and `post_excerpt` headers.
@@ -125,7 +125,6 @@ In addition to the above technical notes, make sure you read your doc for clarit
 ## <a name="test-local"></a>Building and testing your content locally
 
 Pick one of the below methods to build your changes, integrated with the rest of dcos.io, on your local machine. This makes sure that your changes don't break the docs or the website. If you're not sure which method you should use to build the website locally, we recommend the automated build, because it has fewer prerequisites and is more reliable. If you find problems with your doc, edit the file. Your local build should update every time you save your changes.
-
 
 ### Automated build
 This method builds and launches a Docker container. For more information, see this [PR](https://github.com/dcos/dcos-docs/pull/532).
