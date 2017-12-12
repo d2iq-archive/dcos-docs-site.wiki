@@ -22,7 +22,7 @@ This page provides instructions on how to contribute to the Mesosphere DC/OS doc
 
 1.  Search [JIRA](https://jira.mesosphere.com/) to review the currently open issues and make sure that no one is already working on your issue. If you find an open issue that is unassigned that you want to work, you can assign it to yourself! If you don’t see an issue related to yours, [create a new issue](https://jira.mesosphere.com/secure/CreateIssue!default.jspa), select documentation as the component, and assign it to yourself.
 
-1.  If this is your first contribution [Fork](https://help.github.com/articles/fork-a-repo/) the [dcos-docs](https://github.com/dcos/dcos-docs) repo. (Once you’ve forked the repo, that fork stays associated with your GitHub account. If you try to fork it again GitHub will remind you that you already have a fork.)
+1.  If this is your first contribution [fork](https://help.github.com/articles/fork-a-repo/) the [dcos-docs-site](https://github.com/mesosphere/dcos-docs-site) repo. (Once you’ve forked the repo, that fork stays associated with your GitHub account. If you try to fork it again GitHub will remind you that you already have a fork.)
 
 1.  Create a local repository, or if you already have one make sure it is up to date.
 
