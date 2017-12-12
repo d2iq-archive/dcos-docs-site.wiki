@@ -101,7 +101,7 @@ This page provides instructions on how to contribute to the Mesosphere DC/OS doc
 - Do not include file extensions in your link or image paths. For example, to link to the page `/docs/1.8/administration/user-management` use the following path: `/1.8/administration/user-management/`.
 - Each directory must contain an `index.md` file. This acts as the base-level topic for each folder in the site (required).
 - The table of contents of each page is automatically generated based on the top-level headers.
-  - Directory tables of contents are automatically generated based on `post_title` (or `nav_title`) and `post_excerpt` headers.
+  - Directory tables of contents are automatically generated based on `title` (or `navigationTitle`) and `excerpt` headers.
 - Use active voice whenever possible.
 - Use sentence-style capitalization for headings.
 
