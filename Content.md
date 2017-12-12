@@ -9,14 +9,13 @@ or next to a page file.
 
 ```
 pages/
-  docs/
     1.10/
       index.md
     1.9/
       index.md
     ...
     index.md
-  service-docs/
+  services/
     jenkins/
       index.md
       img/
@@ -112,8 +111,8 @@ are parsed and used to build raw html inside of their own build folders
 After API config files are parsed and produce raw html, the main site build
 process includes the relative html files where shortcode is written.
 
-Examples on writing api shortcode is included in the project's
-[kitchen sink page](https://github.com/mesosphere/mesosphere-dcos-documentation/blob/master/pages/test/index.md).
+Examples on writing API shortcode are included in the project's
+[test page](https://github.com/mesosphere/dcos-docs-site/blob/master/pages/test/index.md).
 
 ## Building
 
