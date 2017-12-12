@@ -120,5 +120,5 @@ In addition to the above technical notes, make sure you read your doc for clarit
 
 ## <a name="test-local"></a>Building and testing your content locally
 
-Follow the directions in [Development](/wiki/Development) to build your changes on your local machine. This makes sure that your changes don't break the docs or the website. If you're not sure which method you should use to build the website locally, we recommend the automated build, because it has fewer prerequisites and is more reliable. If you find problems with your doc, edit the file. Your local build should update every time you save your changes.
+Follow the directions in [Development](https://github.com/mesosphere/dcos-docs-site/wiki/Development) to build your changes on your local machine. This makes sure that your changes don't break the docs or the website. If you're not sure which method you should use to build the website locally, we recommend the automated build, because it has fewer prerequisites and is more reliable. If you find problems with your doc, edit the file. Your local build should update every time you save your changes.
 
