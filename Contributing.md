@@ -33,7 +33,7 @@ This page provides instructions on how to contribute to the Mesosphere DC/OS doc
       git clone https://github.com/<your-user-name>/dcos-docs-site
       ```
 
-    - If this isn't your first contribution, check out the `staging` branch:
+1.    Check out the `staging` branch:
 
       ```bash
        git checkout staging
