@@ -29,7 +29,7 @@ This page provides instructions on how to contribute to the Mesosphere DC/OS doc
     - If this is your first contribution, go to your terminal, navigate to the directory where you keep your Git projects, and clone your fork of the [dcos-docs-site](https://github.com/mesosphere/dcos-docs-site) repo.
 
       ```bash
-      git clone https://github.com/<your-user-name>/dcos-docs
+      git clone https://github.com/<your-user-name>/dcos-docs-site
       ```
 
     - If this isn't your first contribution check out the master branch
