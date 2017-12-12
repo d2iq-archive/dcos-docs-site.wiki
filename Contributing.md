@@ -48,7 +48,7 @@ This page provides instructions on how to contribute to the Mesosphere DC/OS doc
 
 1.  Create your content.
 
-    - In most cases you should be able to create your content within the existing directory structure.
+    - In most cases you should be able to create your content within the [existing directory structure](https://github.com/mesosphere/dcos-docs-site/wiki/Content).
     - If you're not sure how to add formatting, take a look at [docs.mesosphere.com](docs.mesosphere.com) for examples.
     - Be sure you follow the style and formatting guidelines in the [next section](#styling).
     - Don't forget to update your post's metadata, including the required metadata `title` and optional `navigationTitle` and `menuWeight`.
