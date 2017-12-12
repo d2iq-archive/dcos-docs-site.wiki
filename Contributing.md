@@ -10,13 +10,14 @@ This page provides instructions on how to contribute to the Mesosphere DC/OS doc
 
 ### Overview
 
-1. Create a [fork](https://help.github.com/articles/fork-a-repo/).
+1. Create a [fork](https://help.github.com/articles/fork-a-repo/) on GitHub.
 1. Clone your forked repo locally (e.g. `git clone git@github.com:<your-username>/dcos-docs-site.git`).
-1. Create a branch (.e.g. `git checkout -b <your-name>/<your-branch-name>`
+1. Checkout the `staging` branch (e.g. `git checkout staging`).
+1. Create a new branch (.e.g. `git checkout -b <your-name>/<your-branch-name>`)
 1. Make your changes.
 1. Commit your changes (e.g. `git commit -am "These are my changes"`).
-1. Push your changes upstream (e.g. `git push origin <your-name>/<your-branch-name>`).
-1. Submit a [pull request](https://help.github.com/articles/using-pull-requests/) to `dcos-docs-site`.
+1. Push your changes to your fork on GitHub (e.g. `git push origin <your-name>/<your-branch-name>`).
+1. Submit a [pull request](https://help.github.com/articles/using-pull-requests/) to `mesosphere/dcos-docs-site`.
 
 ### Detailed
 
