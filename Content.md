@@ -9,12 +9,16 @@ or next to a page file.
 
 ```
 pages/
-    1.10/
+  1.11/
+    administering-clusters
       index.md
-    1.9/
-      index.md
-    ...
-    index.md
+      backup-and-restore
+        index.md
+   ...
+   index.md
+  1.10/
+   index.md
+   ...
   services/
     jenkins/
       index.md
@@ -28,42 +32,29 @@ pages/
 
 # HTML
 
-Regular HTML pages can be developed by creating a folder that includes a
-`index.md` file containing html.
+HTML pages can be developed by creating a folder that includes an `index.md` file containing html.
 
 # Markdown
 
-Github flavor markdown is used.
-[Markdown-it](https://github.com/markdown-it/markdown-it) is the parser used
-inside of a metalsmith plugin to parse the project's markdown files.
+Github flavor Markdown is used. [Markdown-it](https://github.com/markdown-it/markdown-it) is the parser used
+inside of a metalsmith plugin to parse the project's Markdown files.
 
-More information on writing markdown is included in the project's
-[kitchen sink page](https://github.com/mesosphere/mesosphere-dcos-documentation/blob/master/pages/test/index.md).
+More information on writing Markdown is included in the project's
+[test page](https://github.com/mesosphere/mesosphere-dcos-documentation/blob/master/pages/test/index.md).
 
 # Front Matter
 
 - `layout` (String) Layout used for page.
-
 - `title` (String) Main page title.
-
 - `navigationTitle` (String) Displayed on navigation menus.
-
 - `menuWeight` (Integer) Controls position on menu. Setting this to -1 will hide from all menus.
-
 - `excerpt` (String) Brief description of page.
-
 - `beta` (Boolean) Beta content.
-
 - `enterprise` (Boolean) Enterprise only content.
-
 - `oss` (Boolean) Open source only content.
-
 - `relatedPages` (String Array) Uses path to related pages and displays on right side bar.
-
 - `pdfToc` (Boolean) Creates a print friendly table of contents of all children pages. This is only shown in the pdf build.
-
 - `pdfConcat` (Boolean) Attaches all children page pdfs to the current page pdf.
-
 - `rss` (Boolean) Generates RSS feed for a page and its child pages on build.
 
 # Shortcode
