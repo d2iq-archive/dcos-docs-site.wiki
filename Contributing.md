@@ -1,6 +1,6 @@
-If this is your first contribution to an open source software (OSS) project, congratulations! Contributing to the documentation is a great way to get started. By following these instructions you can learn more about DC/OS, and contribute back to an OSS project right away. No expertise necessary!
+If this is your first contribution to an open source software (OSS) project, congratulations! Contributing to the documentation is a great way to get started. By following these instructions you can learn more about DC/OS, and contribute to an OSS project right away. No expertise necessary!
 
-This page provides instructions on how to contribute to the Mesosphere DC/OS documentation. The process ensures that work is not duplicated, and that your contributions are merged and approved by the admins. To get started you need a [GitHub account](https://github.com/join?source=header-home) and an account on the [DC/OS JIRA](https://jira.mesosphere.com/).
+This page provides instructions on how to contribute to the Mesosphere DC/OS documentation. The process ensures that work is not duplicated, and that your contributions are merged and approved by the admins. To get started you need a [GitHub account](https://github.com/join?source=header-home) and a [Mesosphere JIRA account](https://jira.mesosphere.com/).
 
 - [Making your contribution](#making)
 - [Styling and formatting your contribution](#styling)
@@ -25,15 +25,13 @@ This page provides instructions on how to contribute to the Mesosphere DC/OS doc
 
 1.  If this is your first contribution [fork](https://help.github.com/articles/fork-a-repo/) the [dcos-docs-site](https://github.com/mesosphere/dcos-docs-site) repo. (Once you’ve forked the repo, that fork stays associated with your GitHub account. If you try to fork it again GitHub will remind you that you already have a fork.)
 
-1.  Create a local repository, or if you already have one make sure it is up to date.
-
-    - If this is your first contribution, go to your terminal, navigate to the directory where you keep your Git projects, and clone your fork of the [dcos-docs-site](https://github.com/mesosphere/dcos-docs-site) repo.
+1.  Create a local repository, or if you already have one make sure it is up to date. If this is your first contribution, go to your terminal, navigate to the directory where you keep your Git projects, and clone your fork of the [dcos-docs-site](https://github.com/mesosphere/dcos-docs-site) repo.
 
       ```bash
       git clone https://github.com/<your-user-name>/dcos-docs-site
       ```
 
-1.    Check out the `staging` branch:
+1.  Check out the `staging` branch:
 
       ```bash
        git checkout staging
@@ -97,12 +95,10 @@ This page provides instructions on how to contribute to the Mesosphere DC/OS doc
 ## <a name="styling"></a>Styling and formatting your contribution
 
 - Use [GitHub-flavored Markdown](https://help.github.com/enterprise/11.10.340/user/articles/github-flavored-markdown/).
-- Use relative links.
-  - Begin all links at the root level and include the version number subdirectory. (e.g., `/1.11/administration/sshcluster/`).
-- Do not include file extensions in your link or image paths. For example, to link to the page `/docs/1.8/administration/user-management` use the following path: `/1.8/administration/user-management/`.
-- Each directory must contain an `index.md` file. This acts as the base-level topic for each folder in the site (required).
-- The table of contents of each page is automatically generated based on the top-level headers.
-  - Directory tables of contents are automatically generated based on `title` (or `navigationTitle`) and `excerpt` headers.
+- Use relative links. Begin all links at the root level and include the version number subdirectory. (e.g., `/1.11/administration/sshcluster/`).
+- Do not include file extensions in your link paths. For example, to link to the page `/1.8/administration/user-management` use the following path: `/1.8/administration/user-management/`.
+- The in-page table of contents is automatically generated based on the h1 and h2 headers. 
+- Directory tables of contents are automatically generated based on `title` (or `navigationTitle`) and `excerpt` headers.
 - Use active voice whenever possible.
 - Use sentence-style capitalization for headings.
 
