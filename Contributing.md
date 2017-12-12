@@ -95,7 +95,7 @@ This page provides instructions on how to contribute to the Mesosphere DC/OS doc
 
 ## <a name="styling"></a>Styling and formatting your contribution
 
-- Use [GitHub-flavored markdown](https://help.github.com/enterprise/11.10.340/user/articles/github-flavored-markdown/).
+- Use [GitHub-flavored Markdown](https://help.github.com/enterprise/11.10.340/user/articles/github-flavored-markdown/).
 - Use relative links.
   - Begin all links at the root level and include the version number subdirectory. (e.g., `/1.11/administration/sshcluster/`).
 - Do not include file extensions in your link or image paths. For example, to link to the page `/docs/1.8/administration/user-management` use the following path: `/1.8/administration/user-management/`.
@@ -109,9 +109,9 @@ In addition to the above technical notes, make sure you read your doc for clarit
 
 ## <a name="screenshots"></a>Screenshots
 
-- Always use a more realistic cluster name and user name. 
-- For the browser window, we should stick with a standard resolution (1440x900) and be consistent with it across all screenshots, unless we are intentionally cropping in on a key area of the window. 
-- For the browser window, we should strip all browser chrome, bookmarks, user-specific extensions, themes, etc. You can easily hide this without having to remove them.
+- Always use a realistic cluster name and user name. 
+- For the browser window, stick with a standard resolution and be consistent with it across all screenshots, unless you are intentionally cropping in on a key area of the window. 
+- For the browser window, strip all browser chrome, bookmarks, user-specific extensions, themes, etc. You can easily hide this without having to remove them.
 - Don’t zoom in/out on your browser. This creates weird styling issues.
 - Be careful of focus. For example, be careful that the browser toolbar is not the focus. This causes the viewer to assume there is a reason we are focused on the address bar.
 - Crop to the pixel. If you want a clean capture of the entire browser:
