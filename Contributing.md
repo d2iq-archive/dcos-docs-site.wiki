@@ -32,7 +32,7 @@ This page provides instructions on how to contribute to the Mesosphere DC/OS doc
       git clone https://github.com/<your-user-name>/dcos-docs-site
       ```
 
-    - If this isn't your first contribution check out the staging branch
+    - If this isn't your first contribution, check out the `staging` branch:
 
       ```bash
        git checkout staging
@@ -40,7 +40,7 @@ This page provides instructions on how to contribute to the Mesosphere DC/OS doc
 
        and update it by following these [instructions](https://help.github.com/articles/syncing-a-fork/).
 
-1.  Create a new branch of your local repository using your JIRA number as the name. This way other contributors can find the JIRA issue that descirbes the goal of your contribution.
+1.  Create a new branch of your local repository using your JIRA number as the name. This way other contributors can find the JIRA issue that describes the goal of your contribution.
 
     ```bash
     git checkout -b dcos-nnn
