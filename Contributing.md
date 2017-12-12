@@ -32,10 +32,10 @@ This page provides instructions on how to contribute to the Mesosphere DC/OS doc
       git clone https://github.com/<your-user-name>/dcos-docs-site
       ```
 
-    - If this isn't your first contribution check out the master branch
+    - If this isn't your first contribution check out the staging branch
 
       ```bash
-       git checkout master
+       git checkout staging
        ```
 
        and update it by following these [instructions](https://help.github.com/articles/syncing-a-fork/).
