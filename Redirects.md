@@ -1,7 +1,10 @@
 # Redirects
 
-To create a new redirect, add a line to `docker/nginx/redirects.map` using
-[Nginx map redirect format](http://nginx.org/en/docs/http/ngx_http_map_module.html).
+To create a new 301 redirect, add a line to `docker/nginx/redirects-301.map`
+
+To create a new 307 redirect, add a line to `docker/nginx/redirects-307.map`
+
+[Nginx map redirect format](http://nginx.org/en/docs/http/ngx_http_map_module.html)
 
 # Legacy Enterprise Wordpress Assets Redirects
 
