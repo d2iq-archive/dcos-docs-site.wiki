@@ -16,13 +16,14 @@ When the code in `develop` has been verified, the developer may promote that cod
 scripts/promote-develop-to-staging.sh
 ```
 
-The above script will rebase `develop` with the changes in `staging` and force push the updates to the `develop` branch. Then the new `develop` branch changes will be rebased onto the `staging` branch. This process minimizes the impact on the content writers, but requires developers to fix their local `develop` branch after each promotion.
+The above script will merge `develop` into `staging` (push) and then rebase `staging` onto `develop` (force push). This process minimizes the impact on the content writers, but requires developers to fix their local `develop` branch after each promotion.
 
 Use the following to fix your local branch after a promotion:
 
 ```
 # Fetch the latest updated from github
 git fetch origin
+git checkout develop
 # Log local unpushed commits
 git log HEAD ^develop
 # Reset the develop branch to the latest commit on github
