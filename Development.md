@@ -10,14 +10,14 @@ npm install
 
 # Build & Hot Reload
 
-Run `make build-api`
+1. Run `make build-api`
 
-Run `npm run dev`
+2. Run `npm run dev`
 
      Environment Variables
 
      - `GIT_BRANCH` (String) Specifies a branch to point contribute link to on docs.
 
-Go to `localhost:3000`
+3. Go to `localhost:3000`
 
 Changes made to files in `./pages` will trigger a rebuild
