@@ -93,3 +93,4 @@ Jenkins Builds:
 - Master Branch
   - [dcos-docs-site-master](https://jenkins-docs.mesosphere.com/service/jenkins-docs/job/dcos-docs-site-master/)
   - [dcos-docs-site-master-pdf](https://jenkins-docs.mesosphere.com/service/jenkins-docs/job/dcos-docs-site-master-pdf/)
+  - [dcos-docs-site-master-test](https://jenkins-docs.mesosphere.com/service/jenkins-docs/job/dcos-docs-site-master-test/)
