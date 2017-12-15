@@ -52,7 +52,7 @@ The above script will rebase `master` with the changes in `staging` and push the
 
 If changes ARE accidentally made to `master`, then those changes will need to be removed from `master` and force pushed to undo them in order to allow future promotions:
 
-**WARNING**: This is very destructive and might not do exactly what you want! Please make sure you know what these commands all do individually before using them!
+*WARNING*: This is very destructive and might not do exactly what you want! Please make sure you know what these commands all do individually before using them!
 
 ```
 # Fetch the latest updated from github
@@ -67,3 +67,29 @@ git clean -d -f
 # Update master
 git push -f origin master
 ```
+
+## Continuous Integration
+
+Building, publishing, and deploying of dcos-docs-site is done using Jenkins and Docker images.
+
+Each branch (`develop`, `staging`, `master`) has its own build "pipeline":
+- **site**
+  - [ci/site/0-commit-hook.sh](https://github.com/mesosphere/dcos-docs-site/blob/master/ci/site/0-commit-hook.sh) - Build site, build docker image, publish docker image to docker hub, update Marathon app
+  - [ci/site/6-invalidate-cache.sh](https://github.com/mesosphere/dcos-docs-site/blob/master/ci/site/6-invalidate-cache.sh) - Clear CloudFront's cache (master-only)
+- **test**
+  - [ci/test/0-commit-hook.sh](https://github.com/mesosphere/dcos-docs-site/blob/master/ci/test/0-commit-hook.sh) - Build pdfs, build docker image, extract pdf bundle, publish pdf bundle to S3, update Marathon app
+- **pdf**
+  - [ci/pdf/0-commit-hook.sh](https://github.com/mesosphere/dcos-docs-site/blob/master/ci/pdf/0-commit-hook.sh) - Pull docker image from docker hub, run site in docker, run link checker
+
+Jenkins Builds:
+- Develop Branch
+  - [dcos-docs-site-develop](https://jenkins-docs.mesosphere.com/service/jenkins-docs/job/dcos-docs-site-develop/)
+  - [dcos-docs-site-develop-pdf](https://jenkins-docs.mesosphere.com/service/jenkins-docs/job/dcos-docs-site-develop-pdf/)
+  - [dcos-docs-site-develop-test](https://jenkins-docs.mesosphere.com/service/jenkins-docs/job/dcos-docs-site-develop-test/)
+- Staging Branch
+  - [dcos-docs-site-staging](https://jenkins-docs.mesosphere.com/service/jenkins-docs/job/dcos-docs-site-staging/)
+  - [dcos-docs-site-staging-pdf](https://jenkins-docs.mesosphere.com/service/jenkins-docs/job/dcos-docs-site-staging-pdf/)
+  - [dcos-docs-site-staging-test](https://jenkins-docs.mesosphere.com/service/jenkins-docs/job/dcos-docs-site-staging-test/)
+- Master Branch
+  - [dcos-docs-site-master](https://jenkins-docs.mesosphere.com/service/jenkins-docs/job/dcos-docs-site-master/)
+  - [dcos-docs-site-master-pdf](https://jenkins-docs.mesosphere.com/service/jenkins-docs/job/dcos-docs-site-master-pdf/)
