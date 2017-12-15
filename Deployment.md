@@ -77,9 +77,9 @@ Each branch (`develop`, `staging`, `master`) has its own build "pipeline":
   - [ci/site/0-commit-hook.sh](https://github.com/mesosphere/dcos-docs-site/blob/master/ci/site/0-commit-hook.sh) - Build site, build docker image, publish docker image to docker hub, update Marathon app
   - [ci/site/6-invalidate-cache.sh](https://github.com/mesosphere/dcos-docs-site/blob/master/ci/site/6-invalidate-cache.sh) - Clear CloudFront's cache (master-only)
 - **pdf**
-  - [ci/test/0-commit-hook.sh](https://github.com/mesosphere/dcos-docs-site/blob/master/ci/test/0-commit-hook.sh) - Build pdfs, build docker image, extract pdf bundle, publish pdf bundle to S3, update Marathon app
+  - [ci/pdf/0-commit-hook.sh](https://github.com/mesosphere/dcos-docs-site/blob/master/ci/pdf/0-commit-hook.sh) - Build pdfs, build docker image, extract pdf bundle, publish pdf bundle to S3, update Marathon app
 - **test**
-  - [ci/pdf/0-commit-hook.sh](https://github.com/mesosphere/dcos-docs-site/blob/master/ci/pdf/0-commit-hook.sh) - Pull docker image from docker hub, run site in docker, run link checker
+  - [ci/test/0-commit-hook.sh](https://github.com/mesosphere/dcos-docs-site/blob/master/ci/test/0-commit-hook.sh) - Pull docker image from docker hub, run site in docker, run link checker
 
 Jenkins Builds:
 - Develop Branch
