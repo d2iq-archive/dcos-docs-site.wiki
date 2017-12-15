@@ -53,9 +53,9 @@ Then the final image `mesosphere/dcos-docs-site` runs, copies files to volume `b
 
 2. Run `make docker-pdf-build`
 
-  Environment Variables
+   Environment Variables
 
-    - `GIT_BRANCH` (String) Specifies a branch to point contribute link to on docs.
+   - `GIT_BRANCH` (String) Specifies a branch to point contribute link to on docs.
 
 3. Run `make docker-site-run`
 
