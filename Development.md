@@ -10,6 +10,8 @@ npm install
 
 # Build & Hot Reload
 
+1. If you have changed any API YAML files, delete the `build-ngindox` and `build-swagger` folders.
+
 1. Run `make build-api`
 
 2. Run `npm run dev`
