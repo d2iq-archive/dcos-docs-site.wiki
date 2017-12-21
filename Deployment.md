@@ -2,9 +2,9 @@ The dcos-docs-site is deployed to a DC/OS cluster as a Marathon app.
 
 Jenkins jobs are used to deploy dcos-docs-site when commits are pushed to one of the three deployment branches:
 
-- `develop` is deployed to http://docs2-dev.mesosphere.com
-- `staging` is deployed to http://docs2-staging.mesosphere.com
-- `master` is deployed to http://docs2.mesosphere.com
+- `develop` is deployed to http://dev.mesosphere.com
+- `staging` is deployed to http://staging.mesosphere.com
+- `master` is deployed to http://docs.mesosphere.com
 
 ## Developer Workflow
 
