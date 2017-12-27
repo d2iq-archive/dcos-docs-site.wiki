@@ -1,3 +1,1 @@
-![Logo](https://github.com/mesosphere/mesosphere-dcos-documentation/blob/master/assets/header-logo-color-dark-mark.png?raw=true)
-
-![Logo Text](https://github.com/mesosphere/mesosphere-dcos-documentation/blob/master/assets/header-logo-color-dark-type.png?raw=true)
+![Logo](https://github.com/mesosphere/dcos-docs-site/blob/master/assets/logo-dark.svg)
