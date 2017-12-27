@@ -59,7 +59,22 @@ More information on writing Markdown is included in the project's
 
 # Shortcode
 
-All shortcodes are written inside of `./shortcodes/index.js`.
+Shortcodes are a type of syntactic support that allow embedding complex objects using parameterized strings enclosed in square brackets []. For example:
+
+```markdown
+# Some Title
+
+[message type="note"]Some Note[/message]
+
+```
+
+Examples are available in the [test page](https://github.com/mesosphere/dcos-docs-site/blob/master/pages/test/index.md).
+
+**Note:** Do not use any shortcode strings in image ALT text or link text.
+
+## Shortcode implementation
+
+All shortcodes are implemented in `./shortcodes/index.js`.
 
 They are expressed as functions which take two arguments.
 
@@ -84,18 +99,9 @@ const shortcodes = {
 }
 ```
 
-## Example Usage
-
-```markdown
-# Some Title
-
-[message type="note"]Some Note[/message]
-
-```
-
 # API
 
-API html is built before the main site build. SwaggerUI and Ngindox config files
+API HTML is built before the main site build. SwaggerUI and Ngindox config files
 are parsed and used to build raw html inside of their own build folders
 `build-swagger` and `build-ngindox`.
 
