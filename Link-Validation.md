@@ -7,4 +7,4 @@ output any broken links from the built html:
 
 3. Run `make docker-site-check-links`
 
-Also run by the [*-test Jenkins builds](https://github.com/mesosphere/dcos-docs-site/wiki/Deployment).
+Also run by the [*-test Jenkins builds](https://github.com/mesosphere/dcos-docs-site/wiki/Deployment#continuous-integration).
