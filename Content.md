@@ -113,19 +113,11 @@ process includes the relative html files where shortcode is written.
 Examples on writing API shortcode are included in the project's
 [test page](https://github.com/mesosphere/dcos-docs-site/blob/master/pages/test/index.md).
 
-## Building
-
-Run `make build-api`
-
 # PDF
 
 PDF files are rendered by building the site with Metalsmith using the `pdf`
 environment. [Wkhtmltopdf](https://wkhtmltopdf.org/) is then used on all html inside
 of the `build` folder and builds a pdf for each page in the `build-pdf` folder.
-
-## Building
-
-Run `build-pdf-dev`
 
 # RSS
 
