@@ -70,9 +70,25 @@ Shortcodes are a type of syntactic support that allow embedding complex objects 
 
 ```
 
+The available shortcodes are:
+
+* beta - badge for Beta features
+* button - buttons
+* enterprise - badge for Enterprise features
+* experimental - badge for experimental features
+* icon - icons
+* image - images
+* message - typed messages
+* ngindox - ngindox API renderer
+* oss - badge for open source features
+* preview - badge for preview features
+* swagger - swagger API renderer
+* switch - render alternative code or OS code fragments in tabs
+* tooltip - tooltips
+
 Examples are available in the [test page](https://github.com/mesosphere/dcos-docs-site/blob/master/pages/test/index.md).
 
-**Note:** Do not use any shortcode strings in image ALT text or link text.
+**Note:** Do not use any shortcodes in image ALT text and link text square brackets as they are intercepted by the shortcode processor.
 
 ## Shortcode implementation
 
