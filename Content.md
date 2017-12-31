@@ -36,7 +36,7 @@ HTML pages can be developed by creating a folder that includes an `index.md` fil
 
 # Markdown
 
-Github flavor Markdown is used. [Markdown-it](https://github.com/markdown-it/markdown-it) is the parser used
+Github flavor [Markdown](https://github.github.com/gfm/) is used. [Markdown-it](https://github.com/markdown-it/markdown-it) is the parser used
 inside of a metalsmith plugin to parse the project's Markdown files.
 
 More information on writing Markdown is included in the project's
