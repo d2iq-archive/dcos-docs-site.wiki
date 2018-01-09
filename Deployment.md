@@ -38,7 +38,7 @@ For writers, content should be committed to the `staging` branch. This allows fo
 
 The `staging` site can also be used for user experience testing, as it's more likely to be stable than `develop` and can demonstrate new content before it's promoted to production.
 
-When the content in `develop` has been verified, the site operator may promote the new code and content to the `master` branch using this script:
+When the content in `staging` has been verified, the site operator may promote the new code and content to the `master` branch using this script:
 
 ```
 scripts/promote-staging-to-master.sh
