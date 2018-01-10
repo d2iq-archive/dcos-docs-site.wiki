@@ -42,6 +42,18 @@ inside of a metalsmith plugin to parse the project's Markdown files.
 More information on writing Markdown is included in the project's
 [test page](https://github.com/mesosphere/mesosphere-dcos-documentation/blob/master/pages/test/index.md).
 
+# Setting Latest DC/OS Docs Version
+
+To set the latest DC/OS Docs version, set the key `dcosDocsLatest` in the metadata object to the matching docs version folder name. The metadata object is located in `./index.js`.
+
+```
+// Metadata
+MS.metadata({
+  ...
+  dcosDocsLatest: '1.10'
+})
+```
+
 # Front Matter
 
 - `layout` (String) Layout used for page.
