@@ -14,7 +14,7 @@ npm install
 
 1. Run `make build-api`
 
-2. Run `npm run dev`
+2. Run `npm run dev` (scripts require Node version to be 8.1.2 exactly - higher versions do not work)
 
      Environment Variables
 
