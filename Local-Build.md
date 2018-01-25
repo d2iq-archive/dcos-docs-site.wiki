@@ -24,24 +24,25 @@ npm install
 
 Changes made to files in `./pages` will trigger a rebuild
 
-# Testing Changes to documentation for an unreleased version of DC/OS
+# Testing changes to documentation for an unreleased version of DC/OS
 
-Pages in the `pages/` directory are included in the built documentation.
-Pages for the current unreleased version of DC/OS are in their own top-level directory.
+Pages in the `pages/` directory are included in the built documentation & now include the current unreleased version of DC/OS (that being 1.11).
 At the time of writing, this means that the repository looks like the following:
 
 ```
-1.11/
+pages/1.11/
 pages/1.10/
 pages/1.9/
 pages/1.8/
+pages/1.7/
 ```
 
-To test changes to 1.11, copy the `1.11` directory to `pages`, and then rebuild the documentation:
+If you want to test changes to 1.11, the workflow is no different than that of locally building as mentioned above:
 
 ```sh
-cp -r 1.11 pages
 rm -rf build-ngindox/ build-swagger/
 make build-api
 npm run dev
 ```
+
+Go to `localhost:3000/1.11` to view your changes.
