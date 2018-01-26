@@ -45,4 +45,4 @@ make build-api
 npm run dev
 ```
 
-Go to `localhost:3000/1.11` to view your changes.
+Go to `localhost:3000/1.11` to view your changes. You won't be able to see the link to the 1.11 documentation on the sidebar as it is intentionally hidden.
