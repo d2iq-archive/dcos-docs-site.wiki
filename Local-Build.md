@@ -46,3 +46,14 @@ npm run dev
 ```
 
 Go to `localhost:3000/1.11` to view your changes. You won't be able to see the link to the 1.11 documentation on the sidebar as it is intentionally hidden.
+
+# Rendering a subset of the site
+
+If you are just working on one or two pages on the site, you can restrict rendering to just that subset. Doing this saves a lot of time on regenerating the site, allowing for faster turnaround when testing your changes.
+
+To do this, specify a `RENDER_PATH_PATTERN` environment variable when generating the site. For example, to render only the pages under `services/myservice/1.2.3/`, you could do the following:
+```
+RENDER_PATH_PATTERN=services/myservice/1.2.3/** npm run dev
+```
+
+Once the site is up, you will then need to navigate directly to your rendered pages. For example, in the above case you'd want to manually go directly to `localhost:3000/services/myservice/1.2.3/`. Pages outside of the `RENDER_PATH_PATTERN` will not be available.
