@@ -20,6 +20,10 @@ npm install
 
      - `GIT_BRANCH` (String) Specifies a branch to point contribute link to on docs.
 
+     OR
+  
+  Run 'RENDER_PATH_PATTERN=<version number>/** npm run dev' to create a local build of the docs for one version only.
+
 3. Go to `localhost:3000`
 
 Changes made to files in `./pages` will trigger a rebuild
