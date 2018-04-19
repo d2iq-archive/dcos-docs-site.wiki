@@ -22,7 +22,7 @@ npm install
 
      OR
   
-  Run 'RENDER_PATH_PATTERN=<version number>/** npm run dev' to create a local build of the docs for one version only.
+     Run 'RENDER_PATH_PATTERN=<version number>/** npm run dev' to create a local build of the docs for one version only.
 
 3. Go to `localhost:3000`
 
