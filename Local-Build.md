@@ -57,3 +57,28 @@ RENDER_PATH_PATTERN=services/myservice/1.2.3/** npm run dev
 ```
 
 Once the site is up, you will then need to navigate directly to your rendered pages. For example, in the above case you'd want to manually go directly to `localhost:3000/services/myservice/1.2.3/`. Pages outside of the `RENDER_PATH_PATTERN` will not be available.
+
+# Using docker
+
+```bash
+$ cd dcos-docs-site
+$ docker build -t dcos-docs-site -f ./docker/Dockerfile.dev .
+$ docker run --user=`id -u` --net=host -v `pwd`:/src -ti dcos-docs-site npm install
+$ docker run --user=`id -u` --net=host -v `pwd`:/src -ti dcos-docs-site make build-ngindox
+$ docker run --user=`id -u` --net=host -v `pwd`:/src -ti dcos-docs-site npm run dev
+```
+
+Then browse to http://localhost:3000/
+
+For extra fast building, delete stuff under ./pages/ that you're not interested in:
+```bash
+rm -rf ./pages/services
+rm -rf ./pages/1.7
+rm -rf ./pages/1.8
+rm -rf ./pages/1.9
+$ docker run --user=`id -u` --net=host -v `pwd`:/src -ti dcos-docs-site npm install
+$ docker run --user=`id -u` --net=host -v `pwd`:/src -ti dcos-docs-site make build-ngindox
+$ docker run --user=`id -u` --net=host -v `pwd`:/src -ti dcos-docs-site npm run dev
+```
+
+When you're done run `git checkout ./pages` again to get everything back.
