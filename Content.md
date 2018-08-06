@@ -141,6 +141,17 @@ process includes the relative html files where shortcode is written.
 Examples on writing API shortcode are included in the project's
 [test page](https://github.com/mesosphere/dcos-docs-site/blob/master/pages/test/index.md).
 
+## Hiding Content
+
+If you would like to hide content from a build, do the following:
+
+1. Go to the Jenkins `Configure` for the project you want.
+2. Go to the `Execute Shell` section below `Build`.
+3. Edit the `ALGOLIA_SKIP_SECTIONS` env variable. It takes regex expressions separated by commas (no spaces). Be as specific as possible with the regex, remember there are lots of random package versions.
+4. Go to the Project main page and click `Rebuild Latest`.
+
+You're done!
+
 # PDF
 
 PDF files are rendered by building the site with Metalsmith using the `pdf`
