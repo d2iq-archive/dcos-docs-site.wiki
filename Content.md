@@ -60,7 +60,7 @@ MS.metadata({
 - `title` (String) Main page title.
 - `navigationTitle` (String) Displayed on navigation menus.
 - `menuWeight` (Integer) Controls position on menu. Setting this to -1 will hide from all menus.
-- `excerpt` (String) Brief description of page.
+- `excerpt` (String) Brief description of page. This text is what shows up on the "cards" at the bottom of a top-level page.
 - `beta` (Boolean) Beta content.
 - `preview` (Boolean) Preview content.
 - `experimental` (Boolean) Experimental content.
