@@ -1,84 +1,124 @@
-# Install
+## Building & Installing Dependencies
 
 Node v8.1.2 **required**
 
-Install packages
+Before running a local build, you will need the following dependencies installed and built
 
-```
+Install npm packages:
+
+```bash
 npm install
 ```
 
-# Build & Hot Reload
+Build Swagger and Ngindox:
 
-1. If you have changed any API YAML files, delete the `build-ngindox` and `build-swagger` folders.
-
-1. Run `make build-api`
-
-2. Run `npm run dev` (scripts require Node version to be 8.1.2 exactly - higher versions do not work)
-
-     Environment Variables
-
-     - `GIT_BRANCH` (String) Specifies a branch to point contribute link to on docs.
-
-3. Go to `localhost:3000`
-
-Changes made to files in `./pages` will trigger a rebuild
-
-# Testing changes to documentation for an unreleased version of DC/OS
-
-Pages in the `pages/` directory are included in the built documentation & now include the current unreleased version of DC/OS (that being 1.11).
-At the time of writing, this means that the repository looks like the following:
-
-```
-pages/1.11/
-pages/1.10/
-pages/1.9/
-pages/1.8/
-pages/1.7/
-```
-
-If you want to test changes to 1.11, the workflow is no different than that of locally building as mentioned above:
-
-```sh
-rm -rf build-ngindox/ build-swagger/
+```bash
 make build-api
-npm run dev
 ```
 
-Go to `localhost:3000/1.11` to view your changes. You won't be able to see the link to the 1.11 documentation on the sidebar as it is intentionally hidden.
+## Running a Local Build
+
+Running a local build requires Node version to be 8.1.2 exactly - higher versions do not work.
+
+```
+npm run dev
+``` 
+
+Once `webpack` has finished, go to `localhost:3000` to see the site.
+
+Note: Changes will not be hot-reloaded if you do not use a `RENDER_PATH_PATTERN`. See below for how to use it.
 
 # Rendering a subset of the site
 
 If you are just working on one or two pages on the site, you can restrict rendering to just that subset. Doing this saves a lot of time on regenerating the site, allowing for faster turnaround when testing your changes.
 
 To do this, specify a `RENDER_PATH_PATTERN` environment variable when generating the site. For example, to render only the pages under `services/myservice/1.2.3/`, you could do the following:
+
 ```
 RENDER_PATH_PATTERN=services/myservice/1.2.3/** npm run dev
 ```
 
 Once the site is up, you will then need to navigate directly to your rendered pages. For example, in the above case you'd want to manually go directly to `localhost:3000/services/myservice/1.2.3/`. Pages outside of the `RENDER_PATH_PATTERN` will not be available.
 
-# Using docker
+## Using docker
+
+The following environment variables are required to be set to _anything_ to run a docker build. Please use the following and do not change them unless you know what they do. Copy paste the following into the same terminal window that you will run the docker commands in:
 
 ```bash
-$ cd dcos-docs-site
-$ docker build -t dcos-docs-site -f ./docker/Dockerfile.dev .
-$ docker run --user=`id -u` --net=host -v `pwd`:/src -ti dcos-docs-site npm install
-$ docker run --user=`id -u` --net=host -v `pwd`:/src -ti dcos-docs-site make build-ngindox
-$ docker run --user=`id -u` --net=host -v `pwd`:/src -ti dcos-docs-site npm run dev
+export GIT_BRANCH=git_branch; \
+export ALGOLIA_UPDATE=false; \
+export ALGOLIA_PROJECT_ID=algolia_project_id; \
+export ALGOLIA_PUBLIC_KEY=algolia_public_key; \
+export ALGOLIA_PRIVATE_KEY=algolia_private_key; \
+export ALGOLIA_INDEX=algolia_index; \
+export ALGOLIA_CLEAR_INDEX=false;
 ```
 
-Then browse to http://localhost:3000/
+```bash
+cd dcos-docs-site
+make docker-site-build
+make docker-site-run
+```
 
-For extra fast building, delete stuff under ./pages/ that you're not interested in:
+Then browse to `http://localhost/`, or the default port for docker. You can check what port the `dcos-docs-site` container is running on with `docker container ls`.
+
+For extra fast building, delete directories under ./pages/ that you're not interested in:
+
 ```bash
 rm -rf ./pages/services
 rm -rf ./pages/1.7
 rm -rf ./pages/1.8
 rm -rf ./pages/1.9
-$ docker run --user=`id -u` --net=host -v `pwd`:/src -ti dcos-docs-site npm install
-$ docker run --user=`id -u` --net=host -v `pwd`:/src -ti dcos-docs-site make build-ngindox
-$ docker run --user=`id -u` --net=host -v `pwd`:/src -ti dcos-docs-site npm run dev
+make docker-site-build
+make docker-site-run
 ```
 
-When you're done run `git checkout ./pages` again to get everything back.
+Add and commit the specific changes you want to make.
+
+When you're done, run `git checkout ./pages` again to get everything back.
+
+## Testing Algolia
+
+Before testing algolia, you will need to set the following environment variables. 
+
+```bash
+export ALGOLIA_UPDATE=true; \ # determines if the build should update Algolia
+export ALGOLIA_CLEAR_INDEX=true; \ # determines if the current index should be deleted before the new one is added
+export ALGOLIA_INDEX=dcos-docs-site-review; \ # determines the index to update
+export ALGOLIA_PROJECT_ID=<get from algolia.com, ask @niartenyaw for access>; \
+export ALGOLIA_PUBLIC_KEY=<get from algolia.com, ask @niartenyaw for access>; \
+export ALGOLIA_PRIVATE_KEY=<get from algolia.com, ask @niartenyaw for access>;
+```
+
+Note: Please use the `dcos-docs-site-review` index for testing, the others are **LIVE**.
+
+**Testing on Algolia Dashboard:**
+
+```bash
+npm run dev # this can also take a RENDER_PATH_PATTERN, if desired. Can make testing much faster.
+```
+
+Then, navigate to the `dcos-docs-site-review` index on algolia.com dashboard.
+
+**Testing on a local site:**
+
+Do a complete docker build (see above) with the `ALGOLIA_INDEX` environment variable set to `dcos-docs-site-review`.
+
+**Testing on a live site:**
+
+Force push your code to the `review` branch on github and then navigate to `docs-review.mesosphere.com` after the build completes.
+
+## Updating Swagger or Ngindox
+
+If you have changed any API YAML files, you will need to delete the `build-ngindox` and `build-swagger` folders:
+
+```bash
+rm -r build-swagger
+rm -r build-ngindox
+```
+
+and rebuild them with:
+
+```
+make build-api
+```
