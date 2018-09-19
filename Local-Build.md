@@ -28,7 +28,7 @@ Once `webpack` has finished, go to `localhost:3000` to see the site.
 
 Note: Changes will not be hot-reloaded if you do not use a `RENDER_PATH_PATTERN`. See below for how to use it.
 
-# Rendering a subset of the site
+## Rendering a subset of the site
 
 If you are just working on one or two pages on the site, you can restrict rendering to just that subset. Doing this saves a lot of time on regenerating the site, allowing for faster turnaround when testing your changes.
 
