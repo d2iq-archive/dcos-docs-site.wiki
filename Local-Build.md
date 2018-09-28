@@ -55,7 +55,6 @@ export ALGOLIA_CLEAR_INDEX=false;
 ```
 
 ```bash
-cd dcos-docs-site
 make docker-site-build
 make docker-site-run
 ```
