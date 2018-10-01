@@ -81,11 +81,14 @@ When you're done, run `git checkout ./pages` again to get everything back.
 Before testing algolia, you will need to set the following environment variables. 
 
 ```bash
-export ALGOLIA_UPDATE=true; \ # determines if the build should update Algolia
-export ALGOLIA_CLEAR_INDEX=true; \ # determines if the current index should be deleted before the new one is added
-export ALGOLIA_INDEX=dcos-docs-site-review; \ # determines the index to update
-export ALGOLIA_PROJECT_ID=<get from algolia.com, ask @niartenyaw for access>; \
-export ALGOLIA_PUBLIC_KEY=<get from algolia.com, ask @niartenyaw for access>; \
+# determines if the build should update Algolia
+export ALGOLIA_UPDATE=true;
+# determines if the current index should be deleted before the new one is added
+export ALGOLIA_CLEAR_INDEX=true;
+# determines the index to update
+export ALGOLIA_INDEX=dcos-docs-site-review;
+export ALGOLIA_PROJECT_ID=<get from algolia.com, ask @niartenyaw for access>;
+export ALGOLIA_PUBLIC_KEY=<get from algolia.com, ask @niartenyaw for access>;
 export ALGOLIA_PRIVATE_KEY=<get from algolia.com, ask @niartenyaw for access>;
 ```
 
