@@ -40,9 +40,13 @@ RENDER_PATH_PATTERN=services/myservice/1.2.3/** npm run dev
 
 Once the site is up, you will then need to navigate directly to your rendered pages. For example, in the above case you'd want to manually go directly to `localhost:3000/services/myservice/1.2.3/`. Pages outside of the `RENDER_PATH_PATTERN` will not be available.
 
-## Using docker
+### Shortcut
 
-The following environment variables are required to be set to _anything_ to run a docker build. Please use the following and do not change them unless you know what they do. Copy paste the following into the same terminal window that you will run the docker commands in:
+If you are working from the latest version of the site, you can use `RPP` instead of `RENDER_PATH_PATTERN`.
+
+## Using Docker
+
+The following environment variables are required to be set to _anything_ to run a Docker build. Please use the following and do not change them unless you know what they do. Copy paste the following into the same terminal window that you will run the Docker commands in:
 
 ```bash
 export GIT_BRANCH=git_branch; \

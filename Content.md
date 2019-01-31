@@ -1,12 +1,27 @@
+Thanks for contributing to our documentation! Whether you're contributing to the DC/OS documentation, or writing docs for a new service guide, here are some guidelines and best practices we'd like you to follow.
+
+
 # Structure
 When a new version of DC/OS or a service package is released, we **clone the previous version** and make the required changes to the clone. Thus, version 1.0 will be cloned and named version 1.1, and the pages in that directory will be edited. The pages in folder 1.0 will remain the same. This maintains consistency from one version to the next.
 
-In each folder, there should only be one main file named `index.md`. This mimics the URL path and keeps everything relative and simple. Folders that store images or boilerplate files used by pages are stored in their own folders under individual versions.
+<a href="1-12-directory"></a>
 
-All documentation goes under the /pages/ directory, which is divided into individual DC/OS releases (1.11, 1.12, etc.) and the services (Spark, Cassandra, etc.). 
+![/img/1-12-directory.png](/img/1-12-directory.png)
 
-## Example
-DC/OS versions will be found under the /pages/ directory:
+Figure 1. Typical DC/OS directory structure
+
+<a href="spark-directory"></a>
+
+![/img/spark-directory.png](/img/spark-directory.png)
+
+Figure 2. Typical service directory structure
+
+Directories and folders are always named in lowercase. In each folder, there should only be one main file named `index.md`. This mimics the URL path and keeps everything relative and simple.
+
+All documentation goes under the `/pages/` directory, which is divided into individual DC/OS releases (1.11, 1.12, etc.) and the services (Spark, Cassandra, etc.). 
+
+### Example
+DC/OS versions will be found under the `/pages/` directory:
 
 ```
 /pages/
@@ -25,7 +40,7 @@ DC/OS versions will be found under the /pages/ directory:
    ...
    index.md
 ```
-The service docs will be found in the /services/ directory:
+The service docs will be found in the `/pages/services/` directory:
 ```
 /pages/services/
     /spark/
@@ -44,6 +59,53 @@ The service docs will be found in the /services/ directory:
     data.yml
     index.md
 ```
+## Outside the version folder
+ Images are stored in their own folders under individual versions; see the [Images](/#images) section for details. Files which include "boilerplate" or generic material go in the /include/ folder, which is discussed here.
+# What to include
+
+There are certain basic folders we expect to see in every document set. 
+
+## Required
+We **must** have these pages:
+
+- **Release Notes** - For this version ONLY
+
+- **Overview** - This section should be an overview of the service from a higher-level, more conceptual, viewpoint. (What does the service enable users to accomplish, in general in the context of DC/OS? How does such functionality fit in with what users are already doing, in general?)
+
+- **Getting Started** - This section (sometimes also referred to as a “Quickstart” or “Quick Start Guide” in our documentation) should consist of a **simple** set of instructions designed to let the user most easily “test-drive” the service. Pre-installation: Sometimes certain versions of DC/OS are necessary for the service, sometimes certain microservices are necessary, and so on. )
+
+- **Operations** - This section contains the various categories relevant to operating the service. 
+
+  -  **Planning** - What sorts of considerations or preparations need to be made? In this subsection, please note anything that the user should pay necessary or special attention to when planning an implementation of the service. 
+
+  - **Installing** - This subsection should be all about installation. It should include choices too fine-grained for planning, as well as any necessary or optional configuration parameters specific to installation. At the end of this procedure, the user should be in a position to demonstrate the basic end-to-end functionality of the service without further installation of the service. it will overlap somewhat with the Getting Started section if you have one, but this section should involve variations on that installation process, such as multiple installations.
+
+  - **Configuring** - This subsection should cover configuration defaults, requirements, and options that are able to be manipulated by the user after installation. 
+
+  - **Managing** - This subsection addresses various aspects involved in the ongoing management of the service. Subjects can include updating, upgrading, monitoring, and health checks. At the very least, a disaster-recovery section covering backing up, recovering and restoring the service should go here.
+
+- **Troubleshooting** - This subsection should address any common issues and how, in particular, to leverage various logs or metrics sources to identify and correct these issues. Common subjects include logs, metrics and FAQs.
+
+- **Uninstalling** - This section should include any procedure(s) regarding the uninstall procedure, if there are any for the service. 
+
+
+## Optional
+If it is appropriate, please add these:
+- **Supported versions** - Which versions of DC/OS and the service package are supported? Also list contact for technical support.
+- **Hello World example** -  Please use this subsection for a set of instructions that the user can follow such that they can see end-to-end functionality in action. This should not rely on a configuration that is beyond the scope of the “Getting Started” installation instructions. 
+- API Reference
+
+## <a name="styling"></a>Styling and formatting your contribution
+
+- Use [GitHub-flavored Markdown](https://help.github.com/enterprise/11.10.340/user/articles/github-flavored-markdown/).
+- Use relative links. Begin all links at the root level and include the version number subdirectory. (e.g., `/1.11/administration/sshcluster/`).
+- Do not include file extensions in your link paths. For example, to link to the page `/1.8/administration/user-management` use the following path: `/1.8/administration/user-management/`.
+- The in-page table of contents is automatically generated based on the h1 and h2 headers. 
+- Directory tables of contents are automatically generated based on `title` (or `navigationTitle`) and `excerpt` headers.
+- Use active voice whenever possible.
+- Use sentence-style capitalization for headings.
+
+In addition to the above technical notes, make sure you read your doc for clarity and accuracy. Pretend you are someone else seeing your instructions for the first time, and try to follow them based only on the information you provided.
 
 # Markdown
 
@@ -53,7 +115,19 @@ More information on writing Markdown is included in the project's
 [test page](https://github.com/mesosphere/mesosphere-dcos-documentation/blob/master/pages/test/index.md).
 
 # Metadata
-Our parser looks through each Markdown file for metadata variables that define a page's place, rank and status. Metadata sections begin and end with triple hyphens: ---. 
+Our parser looks through each Markdown file for variables that define a page's place, rank and status. Metadata sections begin and end with triple hyphens: `---`. The metadata should be at the very top of the post's file, and look something like this:
+  
+  ```
+  ---
+  layout: layout.pug
+  title: How to add Agent Nodes to your cluster
+  navigationTitle: Adding Agent Nodes
+  menuWeight: 800
+  excerpt: Adding Agent Nodes to your cluster
+  ---
+  The rest of your document's text will go here, underneath the second set of dashes.
+  ```    
+  
 
 The following variables MUST be defined for each page:
 
@@ -61,11 +135,12 @@ The following variables MUST be defined for each page:
 - `title` (String) Main page title.
 - `navigationTitle` (String) Displayed on navigation menus.
 - `menuWeight` (Integer) Controls position on menu. If you do not set menuweights, our parser will display your pages in alphabetical order, which may not be desirable. Setting this to -1 will hide a page. 
-- `enterprise` (Boolean) Enterprise-only content. If set to true, box with the word "Enterprise" will appear next to the page's title when you're on it.
+
 
 
 The following variables are optional:
-- `excerpt` (String) Brief description of page. This text is what shows up on the "cards" at the bottom of a top-level page.
+- `excerpt` (String) Brief description of page. This text is what shows up on the "cards" at the bottom of a top-level page. If you leave this field blank, the parser will insert the first sentence or header of the page as a substitute.
+- `enterprise` (Boolean) Enterprise-only content. If set to true, box with the word "Enterprise" will appear next to the page's title when you're on it.
 - `beta` (Boolean) Beta content. If set to true, box with the word "Beta" will appear next to the page's title when you're on it.
 - `preview` (Boolean) Preview content. If set to true, box with the word "Preview" will appear next to the page's title when you're on it.
 - `oss` (Boolean) Open source only content. If set to true, box with the words "Open Source" will appear next to the page's title when you're on it.
@@ -73,6 +148,8 @@ The following variables are optional:
 - `pdfToc` (Boolean) Creates a print friendly table of contents of all children pages. This is only shown in the pdf build.
 - `pdfConcat` (Boolean) Attaches all children page pdfs to the current page pdf.
 - `rss` (Boolean) Generates RSS feed for a page and its child pages on build.
+
+## Versioning
 
 To set the latest DC/OS Docs version, set the key `dcosDocsLatest` in the metadata object to the matching docs version folder name. The metadata object is located in `./index.js`.
 
@@ -86,7 +163,7 @@ MS.metadata({
 
 ## Shortcodes
 
-Shortcodes are a type of syntactic support that allow you to embed complex objects using parameterized strings enclosed in square brackets []. For example, this code will put a flag next to the header inside a page; the page itself does not have to have the same flag:
+Shortcodes are a type of syntactic support that allow you to embed complex objects using parameterized strings enclosed in square brackets [ ]. We use this method to embed links and notes. For example, this code will put a flag next to the header inside a page; the page itself does not have to have the same flag:
 
 ```markdown
 # Some Title
@@ -97,23 +174,23 @@ Shortcodes are a type of syntactic support that allow you to embed complex objec
 
 The available shortcodes are:
 
-* beta - badge for Beta features
-* button - buttons
-* enterprise - badge for Enterprise features
-* experimental - badge for experimental features
-* icon - icons
-* image - images
-* message - typed messages
-* ngindox - ngindox API renderer
-* oss - badge for open source features
-* preview - badge for preview features
-* swagger - swagger API renderer
-* switch - render alternative code or OS code fragments in tabs
-* tooltip - tooltips
+* `beta` - badge for Beta features
+* `button` - buttons
+* `enterprise` - badge for Enterprise features
+* `experimental` - badge for experimental features
+* `icon` - icons
+* `image` - images
+* `message` - typed messages
+* `ngindox` - ngindox API renderer
+* `oss` - badge for open source features
+* `preview` - badge for preview features
+* `swagger` - swagger API renderer
+* `switch` - render alternative code or OS code fragments in tabs
+* `tooltip` - tooltips
 
 Examples are available in the [test page](https://github.com/mesosphere/dcos-docs-site/blob/master/pages/test/index.md).
 
-**Note:** Do not use any shortcodes in image ALT text and link text square brackets as they are intercepted by the shortcode processor.
+<p class="message--note"><strong>NOTE: </strong> Do not use any shortcodes in image ALT text and link text square brackets, as they are intercepted by the shortcode processor.</p>
 
 ### Shortcode implementation
 
@@ -129,7 +206,7 @@ Content between the shortcode tags.
 
 Attributes declared on shortcode tags.
 
-## Example Creating
+## Example: Creating
 
 ```javascript
 const shortcodes = {
@@ -142,9 +219,68 @@ const shortcodes = {
 }
 ```
 
+# <a name="include_files"></a>"Include" files
+In both DC/OS and service docs, there are often times when the same information appears on more than one page, or is carried over from version to version. To prevent changes from creeping in, we have created "boilerplate" or generic files, which are held in the `/include/` folder at the top level of a directory. 
+
+<p class="message--warning"><strong>WARNING: Never edit these files. </strong>If some change is necessary, bring it to the attention of the documentation team. </p>
+
+"Include" files are not designed to stand by themselves; they are inserted into a page by means of the `#include` command. To use an include file in your page, use the following syntax:
+
+```
+#include /services/include/operations.tmpl
+```
+## Mustache variables
+If you are using an "include" files which calls Mustache variables, make sure to include these two lines in your metadata, or else the Mustache parser will not properly render the variables:
+
+```
+model: /services/<servicename>/data.yml
+render: mustache
+```
+
+## Data.yml files
+
+Depending on the file you are calling, you may need to define a data.yml file to hold the variables the parser will use. This file should be kept at the same level as the /servicename/index.md file, as shown in [Figure 2](#spark-directory):
+
+```
+services
+    spark
+      version_1
+      version_2
+      data.yml
+      index.md
+```
+
+
+# <a name="images"></a>Images
+
+Images are stored in specific places, depending on what you are documenting. 
+
+## DC/OS images
+
+Images used to illustrate versions of DC/OS will be found inside the `/img/` folder at the top directory level, on the same level as `/install/` or `/api/` folders. See [Figure 1](/#1-12-directory) for an example.
+
+Example: `/pages/1.11/img/`
+
+## Service images
+Images used to illustrate service docs can be stored in any of three places:
+
+- in the `/img/` folder at the top level under `/services/`. Example: `/services/img/hdfs-service-gui.png`
+- in an `/img/` folder inside the service folder. Example: `/pages/services/jenkins/img` (Not recommended)
+- in an `/img/` folder inside a version folder of the service. Example: `/pages/services/beta-jupyter/img/`
+### <a name="screenshots"></a>Screenshots
+
+- Always use a realistic cluster name and user name. 
+- For the browser window, stick with a standard resolution and be consistent with it across all screenshots, unless you are intentionally cropping in on a key area of the window. 
+- For the browser window, strip all browser chrome, bookmarks, user-specific extensions, themes, etc. You can easily hide this without having to remove them.
+- Don’t zoom in/out on your browser. This creates weird styling issues.
+- Be careful of focus. For example, be careful that the browser toolbar is not the focus. This causes the viewer to assume there is a reason we are focused on the address bar.
+- Crop to the pixel. If you want a clean capture of the entire browser:
+    - (a) lose the browser entirely and crop to the exact bounds of the UI 
+    - (b) use CMD+SHIFT+4 then hit SPACE then click the window you want to capture
+
 # API
 
-API HTML is built before the main site build. SwaggerUI and Ngindox config files
+The API HTML is built before the main site build. SwaggerUI and Ngindox config files
 are parsed and used to build raw HTML inside of their own build folders
 `build-swagger` and `build-ngindox`.
 
