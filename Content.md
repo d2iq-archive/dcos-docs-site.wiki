@@ -1,7 +1,7 @@
 # Structure
 When a new version of DC/OS or a service package is released, we **clone the previous version** and make the required changes to the clone. Thus, version 1.0 will be cloned and named version 1.1, and the pages in that directory will be edited. The pages in folder 1.0 will remain the same. This maintains consistency from one version to the next.
 
-In each folder, there should only be one main file named `index.md`. This mimics the URL path and keeps everything relative and simple. Other folders that store images or boilerplate files used by pages are stored in their own folders.
+In each folder, there should only be one main file named `index.md`. This mimics the URL path and keeps everything relative and simple. Folders that store images or boilerplate files used by pages are stored in their own folders under individual versions.
 
 All documentation goes under the /pages/ directory, which is divided into individual DC/OS releases (1.11, 1.12, etc.) and the services (Spark, Cassandra, etc.). 
 
@@ -53,6 +53,26 @@ More information on writing Markdown is included in the project's
 [test page](https://github.com/mesosphere/mesosphere-dcos-documentation/blob/master/pages/test/index.md).
 
 # Metadata
+Our parser looks through each Markdown file for metadata variables that define a page's place, rank and status. Metadata sections begin and end with triple hyphens: ---. 
+
+The following variables MUST be defined for each page:
+
+- `layout` (String) Layout used for page. In most cases, this is `layout.pug`.
+- `title` (String) Main page title.
+- `navigationTitle` (String) Displayed on navigation menus.
+- `menuWeight` (Integer) Controls position on menu. If you do not set menuweights, our parser will display your pages in alphabetical order, which may not be desirable. Setting this to -1 will hide a page. 
+- `enterprise` (Boolean) Enterprise-only content. If set to true, box with the word "Enterprise" will appear next to the page's title when you're on it.
+
+
+The following variables are optional:
+- `excerpt` (String) Brief description of page. This text is what shows up on the "cards" at the bottom of a top-level page.
+- `beta` (Boolean) Beta content. If set to true, box with the word "Beta" will appear next to the page's title when you're on it.
+- `preview` (Boolean) Preview content. If set to true, box with the word "Preview" will appear next to the page's title when you're on it.
+- `oss` (Boolean) Open source only content. If set to true, box with the words "Open Source" will appear next to the page's title when you're on it.
+- `relatedPages` (String Array) Uses path to related pages and displays on right side bar.
+- `pdfToc` (Boolean) Creates a print friendly table of contents of all children pages. This is only shown in the pdf build.
+- `pdfConcat` (Boolean) Attaches all children page pdfs to the current page pdf.
+- `rss` (Boolean) Generates RSS feed for a page and its child pages on build.
 
 To set the latest DC/OS Docs version, set the key `dcosDocsLatest` in the metadata object to the matching docs version folder name. The metadata object is located in `./index.js`.
 
@@ -64,26 +84,9 @@ MS.metadata({
 })
 ```
 
-## Front Matter
-
-- `layout` (String) Layout used for page.
-- `title` (String) Main page title.
-- `navigationTitle` (String) Displayed on navigation menus.
-- `menuWeight` (Integer) Controls position on menu. Setting this to -1 will hide from all menus.
-- `excerpt` (String) Brief description of page. This text is what shows up on the "cards" at the bottom of a top-level page.
-- `beta` (Boolean) Beta content.
-- `preview` (Boolean) Preview content.
-- `experimental` (Boolean) Experimental content.
-- `enterprise` (Boolean) Enterprise only content.
-- `oss` (Boolean) Open source only content.
-- `relatedPages` (String Array) Uses path to related pages and displays on right side bar.
-- `pdfToc` (Boolean) Creates a print friendly table of contents of all children pages. This is only shown in the pdf build.
-- `pdfConcat` (Boolean) Attaches all children page pdfs to the current page pdf.
-- `rss` (Boolean) Generates RSS feed for a page and its child pages on build.
-
 ## Shortcodes
 
-Shortcodes are a type of syntactic support that allow embedding complex objects using parameterized strings enclosed in square brackets []. For example:
+Shortcodes are a type of syntactic support that allow you to embed complex objects using parameterized strings enclosed in square brackets []. For example, this code will put a flag next to the header inside a page; the page itself does not have to have the same flag:
 
 ```markdown
 # Some Title
