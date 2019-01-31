@@ -1,1 +1,1 @@
-![Logo](https://github.com/mesosphere/dcos-docs-site/blob/master/assets/logo-dark.svg)
+![Logo](https://github.com/mesosphere/dcos-docs-site/blob/master/assets/header-logo-mark.svg)
