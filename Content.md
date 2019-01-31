@@ -1,48 +1,58 @@
 # Structure
+When a new version of DC/OS or a service package is released, we **clone the previous version** and make the required changes to the clone. Thus, version 1.0 will be cloned and named version 1.1, and the pages in that directory will be edited. The pages in folder 1.0 will remain the same. This maintains consistency from one version to the next.
 
-In each page folder, there should only be 1 main file named `index.md`.
-This mimics the URL path and keeps everything relative and simple. Other folders
-that store images or extra files used by pages can be stored in their own folder
-or next to a page file.
+In each folder, there should only be one main file named `index.md`. This mimics the URL path and keeps everything relative and simple. Other folders that store images or boilerplate files used by pages are stored in their own folders.
+
+All documentation goes under the /pages/ directory, which is divided into individual DC/OS releases (1.11, 1.12, etc.) and the services (Spark, Cassandra, etc.). 
 
 ## Example
+DC/OS versions will be found under the /pages/ directory:
 
 ```
-pages/
-  1.11/
+/pages/
+  /1.11/
     administering-clusters
       index.md
-      backup-and-restore
+      /backup-and-restore
         index.md
    ...
    index.md
-  1.10/
-   index.md
-   ...
-  services/
-    jenkins/
+  /1.10/
+    administering-clusters
       index.md
-      img/
-        image.png
-        ...
-    ...
-    index.md
-  ...
+      /backup-and-restore
+        index.md
+   ...
+   index.md
 ```
-
-# HTML
-
-HTML pages can be developed by creating a folder that includes an `index.md` file containing html.
+The service docs will be found in the /services/ directory:
+```
+/pages/services/
+    /spark/
+      1.0
+         install
+            index.md         
+         overview
+           index.md
+        ...
+        index.md
+      2.0
+         install
+           index.md
+        ... 
+        index.md
+    data.yml
+    index.md
+```
 
 # Markdown
 
-Github flavor [Markdown](https://github.github.com/gfm/) is used. [Markdown-it](https://github.com/markdown-it/markdown-it) is the parser used
-inside of a metalsmith plugin to parse the project's Markdown files.
+We use Github flavor [Markdown](https://github.github.com/gfm/). We use [Markdown-it](https://github.com/markdown-it/markdown-it) inside of a metalsmith plugin to parse the project's Markdown files.
 
 More information on writing Markdown is included in the project's
 [test page](https://github.com/mesosphere/mesosphere-dcos-documentation/blob/master/pages/test/index.md).
 
-# Setting Latest DC/OS Docs Version
+# Metadata
 
 To set the latest DC/OS Docs version, set the key `dcosDocsLatest` in the metadata object to the matching docs version folder name. The metadata object is located in `./index.js`.
 
@@ -54,7 +64,7 @@ MS.metadata({
 })
 ```
 
-# Front Matter
+## Front Matter
 
 - `layout` (String) Layout used for page.
 - `title` (String) Main page title.
@@ -71,7 +81,7 @@ MS.metadata({
 - `pdfConcat` (Boolean) Attaches all children page pdfs to the current page pdf.
 - `rss` (Boolean) Generates RSS feed for a page and its child pages on build.
 
-# Shortcode
+## Shortcodes
 
 Shortcodes are a type of syntactic support that allow embedding complex objects using parameterized strings enclosed in square brackets []. For example:
 
@@ -102,7 +112,7 @@ Examples are available in the [test page](https://github.com/mesosphere/dcos-doc
 
 **Note:** Do not use any shortcodes in image ALT text and link text square brackets as they are intercepted by the shortcode processor.
 
-## Shortcode implementation
+### Shortcode implementation
 
 All shortcodes are implemented in `./shortcodes/index.js`.
 
@@ -132,11 +142,11 @@ const shortcodes = {
 # API
 
 API HTML is built before the main site build. SwaggerUI and Ngindox config files
-are parsed and used to build raw html inside of their own build folders
+are parsed and used to build raw HTML inside of their own build folders
 `build-swagger` and `build-ngindox`.
 
-After API config files are parsed and produce raw html, the main site build
-process includes the relative html files where shortcode is written.
+After API config files are parsed and produce raw HTML, the main site build
+process includes the relative HTML files where shortcode is written.
 
 Examples on writing API shortcode are included in the project's
 [test page](https://github.com/mesosphere/dcos-docs-site/blob/master/pages/test/index.md).
