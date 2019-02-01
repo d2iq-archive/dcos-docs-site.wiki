@@ -1,4 +1,4 @@
-If this is your first contribution to an open source software (OSS) project, congratulations! Contributing to the documentation is a great way to get started. By following these instructions you can learn more about DC/OS, and contribute to an OSS project right away. No expertise necessary!
+If this is your first contribution to Mesosphere's documentation, congratulations! Contributing to the documents is a great way to get started. By following these instructions you can learn more about Mesosphere DC/OS, and contribute to an OSS project right away. No expertise necessary!
 
 This page provides instructions on how to contribute to the Mesosphere DC/OS documentation. The process ensures that work is not duplicated, and that your contributions are merged and approved by the admins. To get started you need a [GitHub account](https://github.com/join?source=header-home) and a [Mesosphere JIRA account](https://jira.mesosphere.com/).
 
@@ -39,10 +39,10 @@ This page provides instructions on how to contribute to the Mesosphere DC/OS doc
 
        and update it by following these [instructions](https://help.github.com/articles/syncing-a-fork/).
 
-1.  Create a new branch of your local repository using your JIRA number as the name. This way other contributors can find the JIRA issue that describes the goal of your contribution.
+1.  Create a new branch of your local repository using your initials and the JIRA ticket number as the name. This way other contributors can find the JIRA issue that describes the goal of your contribution.
 
     ```bash
-    git checkout -b dcos-nnn
+    git checkout -b <your_initials>/DCOS-<JIRA_ticket_number>
     ```
 
 1.  Create your content.
@@ -78,7 +78,7 @@ This page provides instructions on how to contribute to the Mesosphere DC/OS doc
 1.  Submit a [pull request](https://help.github.com/articles/using-pull-requests/) against the [dcos-docs-site](https://github.com/mesosphere/dcos-docs-site) repo.
 
     - Don't forget to add a link to this PR in your [JIRA issue](https://jira.mesosphere.com/).
-    - Community managers will test drive and validate contributions that include hands-on instructions, and they'll probably ask for improvements or modifications by commenting on your PR. If you agree with their changes make them in your local repo and repeat steps 5-7 above, or feel free to continue the discussion.
+    - Community managers or the Mesosphere docs team will test drive and validate contributions that include hands-on instructions, and they'll probably ask for improvements or modifications by commenting on your PR. If you agree with their changes make them in your local repo and repeat steps 5-7 above, or feel free to continue the discussion.
 
 
 ## <a name="test-local"></a>Building and testing your content locally

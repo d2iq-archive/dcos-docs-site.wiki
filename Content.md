@@ -1,6 +1,6 @@
-Thanks for contributing to our documentation! Whether you're contributing to the DC/OS documentation, or writing docs for a new service guide, here are some guidelines and best practices we'd like you to follow.
+Thanks for contributing to our documentation! Whether you're contributing to the Mesosphere DC/OS documentation, or writing docs for a new service guide, here are some guidelines and best practices we'd like you to follow.
 
-<p class="message--note"><strong>NOTE: </strong>These instructions are intended for contributors who are writing entire document sets, either for a new service or a new version of an existing set of documents like DC/OS. If, instead, you wish to fix one page or a couple of pages of an existing set, it is easier to use the "Contribute" or "Feedback" buttons found at the top of every page of our documents. This will allow you to open a JIRA ticket, or even edit the documents on Github.</p>
+**NOTE:** These instructions are intended for contributors who are writing entire document sets, either for a new service or a new version of an existing set of documents like DC/OS. If, instead, you wish to fix one page or a couple of pages of an existing set, it is easier to use the "Contribute" or "Feedback" buttons found at the top of every page of our documents. This will allow you to open a JIRA ticket, or even edit the documents on Github.
 
 # Structure
 When a new version of DC/OS or a service package is released, we **clone the previous version** and make the required changes to the clone. Thus, version 1.0 will be cloned and named version 1.1, and the pages in that directory will be edited. The pages in folder 1.0 will remain the same. This maintains consistency from one version to the next.
@@ -87,29 +87,30 @@ We **must** have these pages:
 
 - **Troubleshooting** - This subsection should address any common issues and how, in particular, to leverage various logs or metrics sources to identify and correct these issues. Common subjects include logs, metrics and FAQs.
 
-- **Uninstalling** - This section should include any procedure(s) regarding the uninstall procedure, if there are any for the service. 
+- **Uninstalling** - This section should include any procedure(s) regarding the uninstall task, if there are any for the service. 
 
 
 ## Optional
 If it is appropriate, please add these:
 - **Supported versions** - Which versions of DC/OS and the service package are supported? Also list contact for technical support.
 - **Hello World example** -  Please use this subsection for a set of instructions that the user can follow such that they can see end-to-end functionality in action. This should not rely on a configuration that is beyond the scope of the “Getting Started” installation instructions. 
-- API Reference
+- **API Reference** - Are there any endpoints associated with this service that should be documented? CLI commands? Other configurable parameters? This is the place to document them.
+
 
 ## <a name="styling"></a>Styling and formatting your contribution
 
 - Use [GitHub-flavored Markdown](https://help.github.com/enterprise/11.10.340/user/articles/github-flavored-markdown/).
-- Use relative links. Begin all links at the root level and include the version number subdirectory. (e.g., `/1.11/administration/sshcluster/`).
+- Use relative links. Begin all links at the root level and include the version number subdirectory. (example:  `/1.11/administration/sshcluster/`).
 - Do not include file extensions in your link paths. For example, to link to the page `/1.8/administration/user-management` use the following path: `/1.8/administration/user-management/`.
 - The in-page table of contents is automatically generated based on the h1 and h2 headers. 
 - Directory tables of contents are automatically generated based on `title` (or `navigationTitle`) and `excerpt` headers.
 - Use sentence-style capitalization for headings.
 
-In addition to the above technical notes, make sure you read your doc for clarity and accuracy. Pretend you are someone else seeing your instructions for the first time, and try to follow them based only on the information you provided.
+In addition to the above technical notes, make sure you read your doc for clarity and accuracy. Pretend you are someone else seeing your instructions for the first time, and try to follow them based only on the information you provided. Remember that your audience may not be developers, and some concepts may be new to them.
 
 # Markdown
 
-We use Github flavor [Markdown](https://github.github.com/gfm/). We use [Markdown-it](https://github.com/markdown-it/markdown-it) inside of a metalsmith plugin to parse the project's Markdown files.
+We use Github-flavored [Markdown](https://github.github.com/gfm/). We use [Markdown-it](https://github.com/markdown-it/markdown-it) inside of a metalsmith plugin to parse the project's Markdown files.
 
 More information on writing Markdown is included in the project's
 [test page](https://github.com/mesosphere/mesosphere-dcos-documentation/blob/master/pages/test/index.md).
@@ -136,14 +137,12 @@ The following variables MUST be defined for each page:
 - `navigationTitle` (String) Displayed on navigation menus.
 - `menuWeight` (Integer) Controls position on menu. If you do not set menuweights, our parser will display your pages in alphabetical order, which may not be desirable. Setting this to -1 will hide a page. 
 
-
-
 The following variables are optional:
 - `excerpt` (String) Brief description of page. This text is what shows up on the "cards" at the bottom of a top-level page. If you leave this field blank, the parser will insert the first sentence or header of the page as a substitute.
-- `enterprise` (Boolean) Enterprise-only content. If set to true, box with the word "Enterprise" will appear next to the page's title when you're on it.
-- `beta` (Boolean) Beta content. If set to true, box with the word "Beta" will appear next to the page's title when you're on it.
-- `preview` (Boolean) Preview content. If set to true, box with the word "Preview" will appear next to the page's title when you're on it.
-- `oss` (Boolean) Open source only content. If set to true, box with the words "Open Source" will appear next to the page's title when you're on it.
+- `enterprise` (Boolean) Enterprise-only content. If set to true, a box with the word "Enterprise" will appear next to the page's title when you're on it.
+- `beta` (Boolean) Beta content. If set to true, a box with the word "Beta" will appear next to the page's title when you're on it.
+- `preview` (Boolean) Preview content. If set to true, a box with the word "Preview" will appear next to the page's title when you're on it.
+- `oss` (Boolean) Open source only content. If set to true, a box with the words "Open Source" will appear next to the page's title when you're on it.
 - `relatedPages` (String Array) Uses path to related pages and displays on right side bar.
 - `pdfToc` (Boolean) Creates a print friendly table of contents of all children pages. This is only shown in the pdf build.
 - `pdfConcat` (Boolean) Attaches all children page pdfs to the current page pdf.
@@ -157,7 +156,7 @@ To set the latest DC/OS Docs version, set the key `dcosDocsLatest` in the metada
 // Metadata
 MS.metadata({
   ...
-  dcosDocsLatest: '1.10'
+  dcosDocsLatest: '1.12'
 })
 ```
 
@@ -190,7 +189,7 @@ The available shortcodes are:
 
 Examples are available in the [test page](https://github.com/mesosphere/dcos-docs-site/blob/master/pages/test/index.md).
 
-<p class="message--note"><strong>NOTE: </strong> Do not use any shortcodes in image ALT text and link text square brackets, as they are intercepted by the shortcode processor.</p>
+**NOTE:**  Do not use any shortcodes in image ALT text and link text square brackets, as they are intercepted by the shortcode processor.
 
 ### Shortcode implementation
 
@@ -223,7 +222,7 @@ const shortcodes = {
 
 In both DC/OS and service docs, there are often times when the same information appears on more than one page, or is carried over from version to version. To prevent changes from creeping in, we have created "boilerplate" or generic files, which are held in the `/include/` folder at the top level of a directory. 
 
-<p class="message--warning"><strong>WARNING: Never edit these files. </strong>If some change is necessary, bring it to the attention of the documentation team. </p>
+**WARNING: Never edit these files.** If some change is necessary, bring it to the attention of the documentation team. 
 
 "Include" files are not designed to stand by themselves; they are inserted into a page by means of the `#include` command. To use an include file  in your page, use the following syntax:
 
@@ -251,21 +250,79 @@ services
       index.md
 ```
 
+A typical data.yml file for Spark looks like this:
+
+```
+# Common values:
+
+packageName: spark
+serviceName: spark
+techName: Apache Spark
+techShortName: Spark
+
+# Values specific to certain templates:
+
+install:
+  minNodeCount: three
+  nodeDescription: three agent nodes, with eight GB of memory and 10 GB of disk space
+  serviceAccountInstructionsUrl: https://docs.mesosphere.com/services/spark/spark-auth/
+
+managing:
+  podType: node
+  taskType: server
+
+supportedVersions:
+  techExampleVersion: 3.0.13
+  techLink: "[Cassandra](http://cassandra.apache.org/download/)"
+
+security:
+  plaintext:  |
+    , "allow_plaintext": <true|false default false>
+
+operations:
+  complete-deploy: |
+    deploy (serial strategy) (COMPLETE)
+    └─ node-deploy (serial strategy) (COMPLETE)
+       ├─ node-0:[server] (COMPLETE)
+       ├─ node-0:[init_system_keyspaces] (COMPLETE)
+       ├─ node-1:[server] (COMPLETE)
+       └─ node-2:[server] (COMPLETE)
+```
+
+To insert a Mustache variable into your document:
+1. Make sure you have included the model and render engine lines in the metadata of each page you're using with variables.
+1. Use double curly brackets on either side of your variable, like this: {{ variable.Name }}.
+1. Use the word "model", followed by the variable (top level) or the model-plus-template variable name.
+
+Example: Top level Mustache variable
+
+```
+To install the DC/OS {{ model.techName }} service, run the following command on the DC/OS CLI. This installs the {{ model.techShortName }} DC/OS service, {{ model.techShortName }} CLI, dispatcher, and, optionally, the history server. 
+```
+
+When our parser runs the page with this sentence, it will look up "model" and find the path to the `data.yml` file; in the top level it will find the definition of "techName" and "techShortName" and subsitute for them. The result looks like this:
+
+```
+To install the DC/OS Apache Spark service, run the following command on the DC/OS CLI. This installs the Spark DC/OS service, Spark CLI, dispatcher, and, optionally, the history server. 
+```
+
+For more information on using Mustache variables, consult the [Github/Mustache manual](https://mustache.github.io/mustache.5.html).
 
 # <a name="images"></a>Images
 
-Images are stored in specific places, depending on what you are documenting. 
+Images are stored in different places, depending on what you are documenting. 
+
 
 ## DC/OS images
 
-Images used to illustrate versions of DC/OS will be found inside the `/img/` folder at the top directory level, on the same level as `/install/` or `/api/` folders. See [Figure 1](#dcos-directory) for an example.
+Images used to illustrate versions of Mesosphere DC/OS will be found inside the `/img/` folder at the top directory level of each version, on the same level as `/install/` or `/api/` folders. See [Figure 1](#dcos-directory) for an example.
 
 Example: `/pages/1.11/img/`
 
 ## Service images
 Images used to illustrate service docs can be stored in any of three places:
 
-- in the `/img/` folder at the top level under `/services/`. Example: `/services/img/hdfs-service-gui.png`
+- in the `/img/` folder at the top folder level under `/services/`. Example: `/services/img/hdfs-service-gui.png`. 
 - in an `/img/` folder inside the service folder. Example: `/pages/services/jenkins/img` (Not recommended)
 - in an `/img/` folder inside a version folder of the service. Example: `/pages/services/beta-jupyter/img/`
 
@@ -301,16 +358,5 @@ If you would like to hide content from a build, do the following:
 3. Edit the `ALGOLIA_SKIP_SECTIONS` env variable. It takes regex expressions separated by commas (no spaces). Be as specific as possible with the regex, remember there are lots of random package versions.
 4. Go to the Project main page and click `Rebuild Latest`.
 
-You're done!
+You're done! Thank you for your contribution!
 
-# PDF
-
-PDF files are rendered by building the site with Metalsmith using the `pdf`
-environment. [Wkhtmltopdf](https://wkhtmltopdf.org/) is then used on all html inside
-of the `build` folder and builds a pdf for each page in the `build-pdf` folder.
-
-# RSS
-
-A page containing the front matter `rss: true` will build a RSS feed at during
-the main build process with a Metalsmith plugin. The feed will contain all
-child pages.
