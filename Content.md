@@ -64,7 +64,7 @@ The service docs will be found in the `/pages/services/` directory:
 Images are stored in their own folders under individual versions; see the [Images](#images) section below for details. Files which include "boilerplate" or generic material go in the /include/ folder, which is discussed here.
 # What to include
 
-There are certain basic folders we expect to see in every document set. 
+There are certain folders we expect to see in every document set. Others are optional, and may be left out if inappropriate for your topic.
 
 ## Required
 We **must** have these pages:
@@ -96,6 +96,7 @@ If it is appropriate, please add these:
 - **Hello World example** -  Please use this subsection for a set of instructions that the user can follow such that they can see end-to-end functionality in action. This should not rely on a configuration that is beyond the scope of the “Getting Started” installation instructions. 
 - **API Reference** - Are there any endpoints associated with this service that should be documented? CLI commands? Other configurable parameters? This is the place to document them.
 
+You are not limited to these topics, and can add others that are specific to your service or doc, as needed.
 
 ## <a name="styling"></a>Styling and formatting your contribution
 
@@ -288,6 +289,8 @@ operations:
        ├─ node-1:[server] (COMPLETE)
        └─ node-2:[server] (COMPLETE)
 ```
+While you may not need all of these variables, you should at the very least have the first four variables (`techName`, `techShortName`, `serviceName` and `packageName`) defined.
+
 
 To insert a Mustache variable into your document:
 1. Make sure you have included the model and render engine lines in the metadata of each page you're using with variables.
