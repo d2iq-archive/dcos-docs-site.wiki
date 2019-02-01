@@ -6,7 +6,7 @@ When a new version of DC/OS or a service package is released, we **clone the pre
 
 <a href="1-12-directory"></a>
 
-![/img/1-12-directory.png](/img/1-12-directory.png)
+![/img/1-12-directory.png](img/1-12-directory.png)
 
 Figure 1. Typical DC/OS directory structure
 
