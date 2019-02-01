@@ -5,7 +5,7 @@ Thanks for contributing to our documentation! Whether you're contributing to the
 # Structure
 When a new version of DC/OS or a service package is released, we **clone the previous version** and make the required changes to the clone. Thus, version 1.0 will be cloned and named version 1.1, and the pages in that directory will be edited. The pages in folder 1.0 will remain the same. This maintains consistency from one version to the next.
 
-<a name="1-12-directory"></a>
+<a name="dcos-directory"></a>
 
 ![/img/1-12-directory.png](img/1-12-directory.png)
 
@@ -258,7 +258,7 @@ Images are stored in specific places, depending on what you are documenting.
 
 ## DC/OS images
 
-Images used to illustrate versions of DC/OS will be found inside the `/img/` folder at the top directory level, on the same level as `/install/` or `/api/` folders. See [Figure 1](#1-12-directory) for an example.
+Images used to illustrate versions of DC/OS will be found inside the `/img/` folder at the top directory level, on the same level as `/install/` or `/api/` folders. See [Figure 1](#dcos-directory) for an example.
 
 Example: `/pages/1.11/img/`
 
