@@ -1,18 +1,19 @@
 Thanks for contributing to our documentation! Whether you're contributing to the DC/OS documentation, or writing docs for a new service guide, here are some guidelines and best practices we'd like you to follow.
 
+<p class="message--note"><strong>NOTE: </strong>These instructions are intended for contributors who are writing entire document sets, either for a new service or a new version of an existing set of documents like DC/OS. If, instead, you wish to fix one page or a couple of pages of an existing set, it is easier to use the "Contribute" or "Feedback" buttons found at the top of every page of our documents. This will allow you to open a JIRA ticket, or even edit the documents on Github.</p>
 
 # Structure
 When a new version of DC/OS or a service package is released, we **clone the previous version** and make the required changes to the clone. Thus, version 1.0 will be cloned and named version 1.1, and the pages in that directory will be edited. The pages in folder 1.0 will remain the same. This maintains consistency from one version to the next.
 
-<a href="1-12-directory"></a>
+<a name="1-12-directory"></a>
 
-![/img/1-12-directory.png](/img/1-12-directory.png)
+![/img/1-12-directory.png](img/1-12-directory.png)
 
 Figure 1. Typical DC/OS directory structure
 
-<a href="spark-directory"></a>
+<a name="spark-directory"></a>
 
-![/img/spark-directory.png](/img/spark-directory.png)
+![/img/spark-directory.png](img/spark-directory.png)
 
 Figure 2. Typical service directory structure
 
@@ -60,7 +61,7 @@ The service docs will be found in the `/pages/services/` directory:
     index.md
 ```
 ## Outside the version folder
- Images are stored in their own folders under individual versions; see the [Images](/#images) section for details. Files which include "boilerplate" or generic material go in the /include/ folder, which is discussed here.
+Images are stored in their own folders under individual versions; see the [Images](#images) section below for details. Files which include "boilerplate" or generic material go in the /include/ folder, which is discussed here.
 # What to include
 
 There are certain basic folders we expect to see in every document set. 
@@ -102,7 +103,6 @@ If it is appropriate, please add these:
 - Do not include file extensions in your link paths. For example, to link to the page `/1.8/administration/user-management` use the following path: `/1.8/administration/user-management/`.
 - The in-page table of contents is automatically generated based on the h1 and h2 headers. 
 - Directory tables of contents are automatically generated based on `title` (or `navigationTitle`) and `excerpt` headers.
-- Use active voice whenever possible.
 - Use sentence-style capitalization for headings.
 
 In addition to the above technical notes, make sure you read your doc for clarity and accuracy. Pretend you are someone else seeing your instructions for the first time, and try to follow them based only on the information you provided.
@@ -220,26 +220,27 @@ const shortcodes = {
 ```
 
 # <a name="include_files"></a>"Include" files
+
 In both DC/OS and service docs, there are often times when the same information appears on more than one page, or is carried over from version to version. To prevent changes from creeping in, we have created "boilerplate" or generic files, which are held in the `/include/` folder at the top level of a directory. 
 
 <p class="message--warning"><strong>WARNING: Never edit these files. </strong>If some change is necessary, bring it to the attention of the documentation team. </p>
 
-"Include" files are not designed to stand by themselves; they are inserted into a page by means of the `#include` command. To use an include file in your page, use the following syntax:
+"Include" files are not designed to stand by themselves; they are inserted into a page by means of the `#include` command. To use an include file  in your page, use the following syntax:
 
 ```
-#include /services/include/operations.tmpl
+#include /services/include/<filename>
 ```
 ## Mustache variables
-If you are using an "include" files which calls Mustache variables, make sure to include these two lines in your metadata, or else the Mustache parser will not properly render the variables:
+If you are using an "include" file which calls Mustache variables, make sure to include these two lines in your metadata, or else the Mustache parser will not properly render the variables:
 
 ```
 model: /services/<servicename>/data.yml
 render: mustache
 ```
 
-## Data.yml files
+### Data.yml files
 
-Depending on the file you are calling, you may need to define a data.yml file to hold the variables the parser will use. This file should be kept at the same level as the /servicename/index.md file, as shown in [Figure 2](#spark-directory):
+If you are using Mustache variables, you must define a `data.yml` file to hold the variables the parser will use. This file should be kept at the same level as the `/servicename/index.md` file, as shown in Figure 2:
 
 ```
 services
@@ -257,7 +258,7 @@ Images are stored in specific places, depending on what you are documenting.
 
 ## DC/OS images
 
-Images used to illustrate versions of DC/OS will be found inside the `/img/` folder at the top directory level, on the same level as `/install/` or `/api/` folders. See [Figure 1](/#1-12-directory) for an example.
+Images used to illustrate versions of DC/OS will be found inside the `/img/` folder at the top directory level, on the same level as `/install/` or `/api/` folders. See [Figure 1](#1-12-directory) for an example.
 
 Example: `/pages/1.11/img/`
 
@@ -267,6 +268,7 @@ Images used to illustrate service docs can be stored in any of three places:
 - in the `/img/` folder at the top level under `/services/`. Example: `/services/img/hdfs-service-gui.png`
 - in an `/img/` folder inside the service folder. Example: `/pages/services/jenkins/img` (Not recommended)
 - in an `/img/` folder inside a version folder of the service. Example: `/pages/services/beta-jupyter/img/`
+
 ### <a name="screenshots"></a>Screenshots
 
 - Always use a realistic cluster name and user name. 
