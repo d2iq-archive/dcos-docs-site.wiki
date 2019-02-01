@@ -12,7 +12,7 @@ Figure 1. Typical DC/OS directory structure
 
 <a href="spark-directory"></a>
 
-![/img/spark-directory.png](/img/spark-directory.png)
+![/img/spark-directory.png](img/spark-directory.png)
 
 Figure 2. Typical service directory structure
 
