@@ -89,6 +89,7 @@ Before testing algolia, you will need to set the following environment variables
 export ALGOLIA_UPDATE=true;
 # determines if the current index should be deleted before the new one is added
 export ALGOLIA_CLEAR_INDEX=true;
+export GIT_BRANCH=your-branch;
 # determines the index to update
 export ALGOLIA_INDEX=dcos-docs-site-review;
 export ALGOLIA_PROJECT_ID=<get from algolia.com, ask @niartenyaw for access>;
