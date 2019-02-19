@@ -1,6 +1,8 @@
 If this is your first contribution to Mesosphere's documentation, congratulations! Contributing to the documents is a great way to get started. By following these instructions you can learn more about Mesosphere DC/OS, and contribute to an OSS project right away. No expertise necessary!
 
-This page provides instructions on how to contribute to the Mesosphere DC/OS documentation. The process ensures that work is not duplicated, and that your contributions are merged and approved by the admins. To get started you need a [GitHub account](https://github.com/join?source=header-home) and a [Mesosphere JIRA account](https://jira.mesosphere.com/).
+This page provides instructions on how to contribute to Mesosphere DC/OS documentation which already exists. This page assumes that you are editing or changing material which is already in the documentation suite, not creating new material from scratch. If you are creating a whole new page, you should look to the Content section for guidance.
+
+The following process ensures that work is not duplicated, and that your contributions are merged and approved by the documentation team. To get started, you need a [GitHub account](https://github.com/join?source=header-home) and a [Mesosphere JIRA account](https://jira.mesosphere.com/).
 
 - [Making your contribution](#making)
 - [Styling and formatting your contribution](#styling)
