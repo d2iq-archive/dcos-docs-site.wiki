@@ -7,6 +7,8 @@ used to build the project.
 
 ### Building
 
+The `ENV` environment variable needs to be set to 'development' or 'production'.
+
 1. `docker-compose build` is called and runs on `pdf` service in the production config.
 
 2. Stage 1 `Dockerfile.pdf` builds the Metalsmith PDF version of the site
