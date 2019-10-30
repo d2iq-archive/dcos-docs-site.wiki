@@ -110,8 +110,7 @@ You are not limited to these topics, and can add others that are specific to you
 In addition to the above technical notes, make sure you read your doc for clarity and accuracy. Pretend you are someone else seeing your instructions for the first time, and try to follow them based only on the information you provided. Remember that your audience may not be developers, and some concepts may be new to them.
 
 # Markdown
-
-We use Github-flavored [Markdown](https://github.github.com/gfm/). We use [Markdown-it](https://github.com/markdown-it/markdown-it) inside of a metalsmith plugin to parse the project's Markdown files.
+We use [Markdown-it](https://github.com/markdown-it/markdown-it) inside of a metalsmith plugin to parse the project's Markdown files. This means that some Github Flavored Markdown (gfm) functionality may not work.
 
 More information on writing Markdown is included in the project's
 [test page](https://github.com/mesosphere/mesosphere-dcos-documentation/blob/master/pages/test/index.md).
