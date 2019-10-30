@@ -172,25 +172,26 @@ Shortcodes are a type of syntactic support that allow you to embed complex objec
 ```
 
 The available various shortcodes are:
-***Page and Card Info Badges**:
+
+**Page and Card Info Badges**:
 * `beta` - badge for Beta features
 * `enterprise` - badge for Enterprise features
 * `oss` - badge for open source features
 * `experimental` - badge for experimental features (not really used)
 
-** Buttons and Interactives**
+**Buttons and Interactives**
 * `button` - buttons
 * `switch` - render alternative code or OS code fragments in tabs
 * `tooltip` - tooltips
 
-** Warning and Info Messages
+**Warning and Info Messages**
 * `message` - typed messages (Note, Warning, Info)
 
-** Static display **
+**Static display**
 * `icon` - icons
 * `image` - images (we use standard markdown image formatting)
 
-** API Renderers
+**API Renderers**
 * `ngindox` - ngindox API renderer
 * `swagger` - swagger API renderer
 
