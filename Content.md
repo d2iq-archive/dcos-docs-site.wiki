@@ -162,7 +162,7 @@ MS.metadata({
 
 ## Shortcodes
 
-Shortcodes are a type of syntactic support that allow you to embed complex objects using parameterized strings enclosed in square brackets [ ]. We use this method to embed links and notes. For example, this code will put a flag next to the header inside a page; the page itself does not have to have the same flag:
+Shortcodes are a type of syntactic support that allow you to embed complex objects using parameterized strings enclosed in square brackets [ ]. We use this method to embed links and notes. For example, this code will put a note is a block within the page content.
 
 ```markdown
 # Some Title
@@ -171,21 +171,29 @@ Shortcodes are a type of syntactic support that allow you to embed complex objec
 
 ```
 
-The available shortcodes are:
-
+The available various shortcodes are:
+***Page and Card Info Badges**:
 * `beta` - badge for Beta features
-* `button` - buttons
 * `enterprise` - badge for Enterprise features
-* `experimental` - badge for experimental features
-* `icon` - icons
-* `image` - images
-* `message` - typed messages
-* `ngindox` - ngindox API renderer
 * `oss` - badge for open source features
-* `preview` - badge for preview features
-* `swagger` - swagger API renderer
+* `experimental` - badge for experimental features (not really used)
+
+** Buttons and Interactives**
+* `button` - buttons
 * `switch` - render alternative code or OS code fragments in tabs
 * `tooltip` - tooltips
+
+** Warning and Info Messages
+* `message` - typed messages (Note, Warning, Info)
+
+** Static display **
+* `icon` - icons
+* `image` - images (we use standard markdown image formatting)
+
+** API Renderers
+* `ngindox` - ngindox API renderer
+* `swagger` - swagger API renderer
+
 
 Examples are available in the [test page](https://github.com/mesosphere/dcos-docs-site/blob/master/pages/test/index.md).
 
@@ -227,19 +235,19 @@ In both DC/OS and service docs, there are often times when the same information 
 "Include" files are not designed to stand by themselves; they are inserted into a page by means of the `#include` command. To use an include file  in your page, use the following syntax:
 
 ```
-#include /services/include/<filename>
+#include mesosphere/dcos/services/include/<filename>
 ```
 ## Mustache variables
 If you are using an "include" file which calls Mustache variables, make sure to include these two lines in your metadata, or else the Mustache parser will not properly render the variables:
 
 ```
-model: /services/<servicename>/data.yml
+model: mesosphere/dcos/services/<servicename>/data.yml
 render: mustache
 ```
 
 ### Data.yml files
 
-If you are using Mustache variables, you must define a `data.yml` file to hold the variables the parser will use. This file should be kept at the same level as the `/servicename/index.md` file, as shown in Figure 2:
+If you are using Mustache variables, you must define a `data.yml` file to hold the variables the parser will use. This file should be kept at the same level as the `mesosphere/dcos/servicename/index.md` file, as shown in Figure 2:
 
 ```
 services
@@ -351,7 +359,7 @@ process includes the relative HTML files where shortcode is written.
 Examples on writing API shortcode are included in the project's
 [test page](https://github.com/mesosphere/dcos-docs-site/blob/master/pages/test/index.md).
 
-## Hiding Content
+## Hiding Content (admins only)
 
 If you would like to hide content from a build, do the following:
 
